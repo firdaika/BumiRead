@@ -1,0 +1,509 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* Sidebar Styling */
+.sidebar {
+    width: 205px;
+    background-color: #0d1b3e;
+    color: white;
+     position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo-container {
+    background-color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #000;
+}
+
+.logo-icon {
+    width: 70px;
+      height: auto;
+      margin: -10px;
+      padding-top: 20px;
+}
+
+.logo-container h2 {
+    color: #4a90e2;
+    font-size: 20px;
+     padding-top: 6px;
+    font-weight: bold;
+}
+
+.logo-container h2 span {
+    color: #add3ff;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.sidebar nav ul li {
+    transition: 0.3s;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.sidebar nav ul li.active {
+    background-color: #5d9cec; /* Biru terang untuk aktif */
+    margin-top: -5px;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+}
+
+header {
+    background-color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000;
+    border-left: 1px solid #000;
+    height: 60px;
+    position: sticky;
+    top: 0;
+}
+
+header h1 {
+    color: #4a90e2;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Table Controls */
+.content-body {
+    padding: 30px;
+}
+
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* Table Controls */
+.content-body {
+    padding: 30px;
+}
+
+.table-controls {
+    display: flex;
+    /* justify-content: flex-end akan mendorong semua isi di dalamnya ke kanan */
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+    width: 350px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border-radius: 20px;
+    border: 1px solid #7a7a7a; /* Menyesuaikan agar garis lebih terlihat seperti di gambar */
+    outline: none;
+}.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    align-items: flex-end;
+    border: 1px solid #dee2e6;
+    margin: 25px 40px 0 40px; /* <--- TAMBAHKAN INI (Atas 25px, kanan-kiri 40px, bawah 0) */
+}
+
+.periode-laporan {
+    margin: 25px 40px 0 40px; /* <--- TAMBAHKAN INI (Agar teks periode tidak nempel dan sejajar) */
+}
+
+/* Table Styling */
+.table-container {
+    background-color: white;
+    border-radius: 8px;
+    overflow-x: auto;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dee2e6;
+    margin: 25px 40px 0 40px; /* <--- TAMBAHKAN INI (Atas 25px, kanan-kiri 40px, bawah 0) */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+thead {
+    background-color: #E2E8F0;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #EDF2F7;
+}
+
+th {
+    color: #4A5568;
+    font-weight: 600;
+}
+
+.bold {
+    font-weight: 600;
+}
+
+/* --- Perbaikan CSS untuk layout form --- */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px; /* Sesuaikan padding agar seimbang */
+    background-color: white; /* Opsional: beri background putih agar kontras */
+    border-radius: 8px;
+    align-items: flex-end;
+    border: 1px solid #dee2e6;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* Menghapus gaya default agar tidak memaksa baris baru jika tidak perlu */
+}
+
+/* Memastikan button group selalu berada di baris baru di bawah input */
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    width: 100%; /* Kunci agar tombol turun ke baris bawah */
+}
+
+/* Lebar input disesuaikan agar pas berjejer */
+select, input[type="date"] {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+    outline: none;
+    background-color: white;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    width: 100%; /* Kunci agar tombol turun ke baris bawah */
+}
+
+/* Lebar input disesuaikan agar pas berjejer */
+select, input[type="date"] {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+    outline: none;
+    background-color: white;
+}
+
+.print-trigger-btn {
+    background-color: #ffffff; /* Warna background tombol (putih atau ganti ke #4a90e2 jika ingin biru) */
+    border: 1px solid #dee2e6; /* Memberi garis pinggir halus */
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 4px; /* Biar sudutnya sama dengan tombol Tampilkan */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Efek bayangan halus */
+}
+
+.printer-img {
+    width: 20px; /* Ukuran icon sedikit diperkecil agar pas di dalam box */
+    height: auto;
+}
+
+.btn{
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-tampilkan:hover, .print-trigger-btn:hover {
+    transform: translateY(-3px); /* Efek mengangkat ke atas */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15); /* Bayangan jadi lebih tebal saat diangkat */
+}
+
+.btn-tampilkan:active, .print-trigger-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.print-footer {
+    display: none;
+}
+
+.periode-laporan {
+    display: none;
+}
+
+.print-header{
+    display: none;
+}
+
+.header-line{
+    display: none;
+}
+
+@media print {
+
+    @page {
+    size: portrait;
+    margin: 10mm;
+}
+
+header {
+    display: none !important;
+}
+
+/* Cari bagian ini di dalam @media print kamu, lalu sesuaikan */
+@media print {
+
+    /* ... kode lainnya ... */
+
+    .print-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: center; /* Tetap center agar pembungkus utama di tengah */
+        position: relative;      /* Kunci: agar posisi logo mengacu pada box ini */
+        margin-bottom: 15px;
+        min-height: 80px;        /* Jaga tinggi minimal agar sejajar dengan logo */
+    }
+
+    .header-logo {
+        position: absolute;      /* Tarik logo keluar dari alur text */
+        left: 0;                 /* Paksa logo menempel di paling kiri */
+        top: 90%;
+        transform: translateY(-50%); /* Biar logo pas di tengah secara vertikal */
+    }
+
+    .header-logo img {
+        width: 150px;
+        height: auto;
+    }
+
+    .header-text {
+        text-align: center;      /* Tetap center agar teksnya di tengah */
+        width: 100%;             /* Pastikan text mengambil ruang penuh agar center-nya akurat */
+    }
+
+    /* ... kode lainnya ... */
+}
+
+.header-text h2{
+    color: #4a90e2;
+    font-size: 20px;
+     padding-top: 6px;
+    font-weight: bold;
+}
+
+.header-text h2 span{
+color: #add3ff;
+}
+
+.header-text p{
+    font-size: 12px;
+    margin: 2px 0;
+    color: black;
+}
+
+.header-line{
+    display: block !important;
+    border: 1px solid black;
+    margin-bottom: 20px;
+}
+
+.periode-laporan {
+    display: block !important;
+    margin-bottom: 20px;
+}
+
+.periode-laporan h3 {
+    margin-bottom: 5px;
+    color: black;
+}
+
+.periode-laporan p {
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 9px;
+}
+
+th,
+td {
+    padding: 4px;
+    word-wrap: break-word;
+}
+
+.table-laporan img {
+    width: 30px !important;
+}
+
+    body * {
+        visibility: hidden;
+    }
+
+    .main-content,
+    .main-content * {
+        visibility: visible;
+    }
+
+    .main-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        zoom: 0.85;
+    }
+
+    .sidebar,
+    .filter-form,
+    .print-trigger-btn {
+        display: none !important;
+    }
+
+    .table-container {
+        margin-top: 20px;
+        overflow: visible !important;
+    }
+
+    .print-footer {
+        display: flex !important;
+        margin-top: 80px;
+        width: 100%;
+        justify-content: flex-end;
+        padding-right: 50px;
+        margin-top: 40px;
+    }
+
+    .print-signature {
+        text-align: center;
+    }
+
+    .print-signature span {
+        font-weight: bold;
+    }
+}
+
+.logout-modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.logout-box{
+    width: 300px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 30px 30px;
+    text-align: center;
+}
+
+.logout-box h2{
+    color: #4a90e2;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+.logout-actions{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.btn-yes,
+.btn-no{
+    width: 90px;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-yes{
+    background: #4a90e2;
+    color: white;
+    border: none;
+}
+
+.btn-no{
+    background: transparent;
+    color: #4a90e2;
+    border: 2px solid #4a90e2;
+}
+
+.btn-no:hover{
+    background: #eaf3ff;
+}
+
+.hidden{
+    display: none !important;
+}

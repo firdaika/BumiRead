@@ -1,0 +1,403 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 200px;
+    background-color: #0d1b3e;
+    color: white;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo-container {
+    background-color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #000;
+}
+
+.logo-icon {
+    width: 70px;
+      height: auto;
+      margin: -10px;
+      padding-top: 20px;
+}
+
+.logo-container h2 {
+    color: #4a90e2;
+    font-size: 20px;
+     padding-top: 6px;
+    font-weight: bold;
+}
+
+.logo-container h2 span {
+    color: #add3ff;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.sidebar nav ul li {
+    transition: 0.3s;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.sidebar nav ul li.active {
+    background-color: #5d9cec; /* Biru terang untuk aktif */
+    margin-top: -10px;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+}
+
+header {
+    background-color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000;
+    border-left: 1px solid #000;
+    height: 60px;
+    position: sticky;
+    top: 0;
+}
+
+header h1 {
+    color: #4a90e2;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.profile-card {
+    position: absolute;
+    top: 55px; /* Sesuaikan jarak dari header */
+    right: 0;
+    width: 300px;
+    background-color: #cce3ff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+/* Kartu Dalam (Biru Tua Gradasi) */
+.profile-header {
+    background: linear-gradient(180deg, #4a90e2 0%, #2c5da0 100%);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Pusatkan tombol profil nanti */
+}
+
+.profile-info-top {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.card-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+/* --- PERBAIKAN PROFILE SECTION --- */
+
+/* Pastikan pembungkusnya relative agar posisi card berpatokan di sini */
+.user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Ukuran avatar kecil di header */
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-card {
+    position: absolute;
+    top: 50px; /* Jarak pas di bawah avatar */
+    right: 0;
+    width: 260px; /* Diperkecil sedikit agar lebih pas */
+    background-color: #cce3ff;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+/* Kartu Dalam (Biru Tua Gradasi) */
+.profile-header {
+    background: linear-gradient(180deg, #4a90e2 0%, #2c5da0 100%);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-info-top {
+    display: flex;
+    flex-direction: row;
+    align-items: center; /* Diubah ke center agar sejajar tengah dengan avatar */
+    gap: 15px;
+    width: 100%;
+}
+
+.card-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.user-detail {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.user-detail h4 {
+    color: white;
+    margin: 0;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.user-detail p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 2px 0 0 0;
+    font-size: 11px;
+    text-decoration: none; /* Menghilangkan garis bawah agar lebih bersih */
+}
+
+/* --- KODE DI BAWAH INI BISA DIHAPUS/DIBIARKAN (Karena tombolnya sudah tidak ada di HTML) --- */
+.btn-view-profile,
+.profile-footer,
+.btn-logout-small,
+.role-badge {
+    display: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.role-badge {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #e0edff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Stats Cards */
+.stats-grid {
+    display: grid;
+    /* Ubah dari 1fr menjadi ukuran tetap (misal: 200px) agar tidak terlalu lebar */
+    grid-template-columns: repeat(4, minmax(100px, 215px));
+    gap: 45px; /* Perkecil jarak antar card */
+    padding: 20px 40px; /* Perkecil padding atas-bawah */
+    justify-content: start; /* Card akan berjejer ke kiri, tidak dipaksa memenuhi layar */
+}
+
+.card {
+    padding: 15px; /* Perkecil padding dalam card */
+    border-radius: 12px; /* Sesuaikan radius agar proporsional */
+    color: white;
+    /* Hapus atau perkecil min-height */
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card p {
+    font-size: 14px; /* Kecilkan sedikit dari 16px */
+    font-weight: 600;
+}
+
+.card h3 {
+    font-size: 32px; /* Kecilkan drastis dari 56px agar card lebih pendek */
+    font-weight: 800;
+    text-align: center;
+    margin: 5px 0;
+}
+
+.card span {
+    font-size: 12px; /* Kecilkan sedikit dari 14px */
+    align-self: flex-start;
+}
+
+.card-blue { background-color: #5d9cec; }
+.card-dark { background-color: #1a2a4d; }
+.card-light-blue { background-color: #add3ff; color: #1a2a4d; }
+.card-medium-blue { background-color: #a5c7f3; color: #1a2a4d; }
+
+/* Lists Tables */
+.lists-container {
+    padding: 0 20px 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.list-card {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.list-card h2 {
+    text-align: left;
+    padding: 10px 20px;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.rank {
+    font-size: 25px;
+    font-weight: bold;
+    width: 45px;
+    text-align: center;
+}
+
+/* Warna nomor urut */
+.rank-1 { color: #f1c40f; } /* Gold */
+.rank-2 { color: #95a5a6; } /* Silver */
+.rank-3 { color: #d35400; } /* Bronze */
+.rank-4 { color: #333; }
+
+.book-info h4 { font-size: 13px; color: #000; font-weight: bold; }
+.book-info p { font-size: 10px; color: #999; margin-top: 2px; }
+
+/* ================= LOGOUT MODAL ================= */
+
+.logout-modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.logout-box{
+    width: 300px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 30px 30px;
+    text-align: center;
+}
+
+.logout-box h2{
+    color: #4a90e2;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+.logout-actions{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.btn-yes,
+.btn-no{
+    width: 90px;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-yes{
+    background: #4a90e2;
+    color: white;
+    border: none;
+}
+
+.btn-yes:hover{
+    background: #357bd8;
+}
+
+.btn-no{
+    background: transparent;
+    color: #4a90e2;
+    border: 2px solid #4a90e2;
+}
+
+.btn-no:hover{
+    background: #eaf3ff;
+}
+
+.hidden{
+    display: none !important;
+}

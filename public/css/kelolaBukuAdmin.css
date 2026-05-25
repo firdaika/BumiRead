@@ -1,0 +1,436 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 205px;
+    background-color: #0d1b3e;
+    color: white;
+     position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo-container {
+    background-color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #000;
+}
+
+.logo-icon {
+    width: 70px;
+      height: auto;
+      margin: -10px;
+      padding-top: 20px;
+}
+
+.logo-container h2 {
+    color: #4a90e2;
+    font-size: 20px;
+     padding-top: 6px;
+    font-weight: bold;
+}
+
+.logo-container h2 span {
+    color: #add3ff;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.sidebar nav ul li {
+    transition: 0.3s;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.sidebar nav ul li.active {
+    background-color: #5d9cec; /* Biru terang untuk aktif */
+    margin-top: -5px;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+}
+
+header {
+    background-color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000;
+    border-left: 1px solid #000;
+    height: 60px;
+    position: sticky;
+    top: 0;
+}
+
+header h1 {
+    color: #4a90e2;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Table Controls */
+.content-body {
+    padding: 30px;
+}
+
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.btn-add {
+    background-color: #2E9F22;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Perbaikan agar tombol berjejer rapat */
+.left-actions {
+    display: flex;
+    gap: 15px; /* Atur jarak antar tombol di sini (15px sudah cukup rapat) */
+    align-items: center;
+}
+
+/* Pastikan styling tombol kategori sudah benar */
+.btn-category {
+    background-color: #5d9cec;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-category:hover {
+    background-color: #4a90e2;
+}
+
+/* Tetap pertahankan ini agar search box tetap di kanan */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+/* Table Styling */
+.table-container {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+thead {
+    background-color: #E2E8F0;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #EDF2F7;
+}
+
+th {
+    color: #4A5568;
+    font-weight: 600;
+}
+
+.bold {
+    font-weight: 600;
+}
+
+.book-cover {
+    width: 40px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.status-select {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.btn-icon {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 0 5px;
+}
+
+/* Bungkus aksi agar berjejer ke samping */
+td:last-child {
+    display: flex;
+    gap: 5px; /* Jarak antar tombol */
+    justify-content: flex-start;
+}
+
+.btn-edit, .btn-delete {
+    background-color: #e0e0e0;
+    border: none;
+    padding: 8px; /* Diperlebar sedikit agar nyaman diklik */
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+.btn-edit:hover { background-color: #d0d0d0; }
+.btn-delete:hover { background-color: #ffcccc; color: red; }
+
+
+.modal-content {
+    background-color: #fff;
+    margin: 20px auto; /* Ubah dari 5% ke 20px agar jarak atas-bawah konsisten */
+    padding: 30px;
+    border-radius: 12px;
+    width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative; /* Menjaga konteks posisi */
+}
+
+.modal-header {
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+.modal-header h2 {
+    color: #4A90E2;
+    font-size: 24px;
+}
+
+/* --- Tambahan Styling Modal & Form --- */
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+/* Tombol di dalam Modal Buku */
+.btn-submit {
+    width: 100%;
+    background-color: #2E9F22;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-cancel {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #A0AEC0;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Modal Kategori (Versi Desktop-118) */
+.modal-content-small {
+    background-color: #fff;
+    margin: 12% auto;
+    padding: 35px;
+    border-radius: 15px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.btn-submit-dark {
+    width: 100%;
+    background-color: #0d1b3e; /* Warna Navy Sidebar */
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.btn-cancel-link {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    margin-top: 15px;
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+/* Memastikan overlay modal bekerja */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    /* TAMBAHKAN INI */
+    overflow-y: auto;
+    padding: 20px 0; /* Memberi ruang di atas dan bawah saat di-scroll */
+}
+.logout-modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.logout-box{
+    width: 300px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 30px 30px;
+    text-align: center;
+}
+
+.logout-box h2{
+    color: #4a90e2;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+.logout-actions{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.btn-yes,
+.btn-no{
+    width: 90px;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-yes{
+    background: #4a90e2;
+    color: white;
+    border: none;
+}
+
+.btn-no{
+    background: transparent;
+    color: #4a90e2;
+    border: 2px solid #4a90e2;
+}
+
+.btn-no:hover{
+    background: #eaf3ff;
+}
+
+.hidden{
+    display: none !important;
+}

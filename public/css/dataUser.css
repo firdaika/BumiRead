@@ -1,0 +1,287 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 200px;
+    background-color: #0d1b3e;
+    color: white;
+     position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo-container {
+    background-color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #000;
+}
+
+.logo-icon {
+    width: 70px;
+      height: auto;
+      margin: -10px;
+      padding-top: 20px;
+}
+
+.logo-container h2 {
+    color: #4a90e2;
+    font-size: 20px;
+     padding-top: 6px;
+    font-weight: bold;
+}
+
+.logo-container h2 span {
+    color: #add3ff;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.sidebar nav ul li {
+    transition: 0.3s;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.sidebar nav ul li.active {
+    background-color: #5d9cec; /* Biru terang untuk aktif */
+    margin-top: -10px;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+}
+
+header {
+    background-color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000;
+    border-left: 1px solid #000;
+    height: 60px;
+    position: sticky;
+    top: 0;
+}
+
+header h1 {
+    color: #4a90e2;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Table Controls */
+.content-body {
+    padding: 30px;
+}
+
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.btn-add {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+/* Table Styling */
+.table-container {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+thead {
+    background-color: #E2E8F0;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #EDF2F7;
+}
+
+th {
+    color: #4A5568;
+    font-weight: 600;
+}
+
+.bold {
+    font-weight: 600;
+}
+
+.password-cell {
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.status-select {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+}
+
+.table-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+.btn-delete {
+    background-color: #e0e0e0;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    color: #666;
+}
+
+.btn-delete:hover {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+.aktif{
+    color: green;
+    font-weight: bold;
+}
+
+.nonaktif{
+    color: red;
+    font-weight: bold;
+}
+
+.logout-modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.logout-box{
+    width: 300px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 30px 30px;
+    text-align: center;
+}
+
+.logout-box h2{
+    color: #4a90e2;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+.logout-actions{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.btn-yes,
+.btn-no{
+    width: 90px;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-yes{
+    background: #4a90e2;
+    color: white;
+    border: none;
+}
+
+.btn-no{
+    background: transparent;
+    color: #4a90e2;
+    border: 2px solid #4a90e2;
+}
+
+.btn-no:hover{
+    background: #eaf3ff;
+}
+
+.hidden{
+    display: none !important;
+}

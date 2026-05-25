@@ -1,0 +1,391 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 205px;
+    background-color: #0d1b3e;
+    color: white;
+     position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo-container {
+    background-color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #000;
+}
+
+.logo-icon {
+    width: 70px;
+      height: auto;
+      margin: -10px;
+      padding-top: 20px;
+}
+
+.logo-container h2 {
+    color: #4a90e2;
+    font-size: 20px;
+     padding-top: 6px;
+    font-weight: bold;
+}
+
+.logo-container h2 span {
+    color: #add3ff;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.sidebar nav ul li {
+    transition: 0.3s;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.sidebar nav ul li.active {
+    background-color: #5d9cec; /* Biru terang untuk aktif */
+    margin-top: -5px;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+}
+
+header {
+    background-color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000;
+    border-left: 1px solid #000;
+    height: 60px;
+    position: sticky;
+    top: 0;
+}
+
+header h1 {
+    color: #4a90e2;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Table Controls */
+.content-body {
+    padding: 30px;
+}
+
+.table-controls {
+    display: flex;
+    /* justify-content: flex-end akan mendorong semua isi di dalamnya ke kanan */
+    justify-content: flex-start;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+    width: 350px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border-radius: 20px;
+    border: 1px solid #7a7a7a; /* Menyesuaikan agar garis lebih terlihat seperti di gambar */
+    outline: none;
+}
+
+/* Styling Container Bintang agar sejajar */
+.rating-example {
+    display: flex;
+    gap: 10px; /* Jarak antar tombol */
+    align-items: center;
+}
+
+/* Styling Button Emoji */
+.btn-star {
+    background-color: white; /* Warna dasar tombol */
+    border: 1px solid #ddd;  /* Garis pinggir tipis */
+    padding: 5px 12px;
+    border-radius: 8px;      /* Membuat sudut tombol melengkung */
+    cursor: pointer;         /* Mengubah kursor saat diarahkan ke tombol */
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Efek saat mouse mendekat (Hover) */
+.btn-star:hover {
+    background-color: #f0f7ff; /* Warna biru sangat muda */
+    border-color: #4a90e2;     /* Warna border berubah jadi biru */
+    transform: translateY(-2px); /* Tombol sedikit naik */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Efek saat tombol diklik (Active) */
+.btn-star:active {
+    transform: scale(0.95);
+    background-color: #e2eefd;
+}
+
+h1 {
+    font-size: 14px;
+    color: #000000;
+    font-weight: bold;
+}
+
+/* Penataan Label di atas Search & Filter */
+.controls-wrapper {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 25px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-group label {
+    font-weight: bold;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Card Info Buku */
+.book-info-card {
+    background: white;
+    width: 450px;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    gap: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.book-cover {
+    width: 100px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.book-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.book-main-info h3 {
+    color: #333;
+    font-size: 18px;
+}
+
+.book-main-info .author {
+    color: #777;
+    font-size: 13px;
+}
+
+.book-stats {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 10px;
+    color: #999;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Container List Ulasan */
+.reviews-container {
+    background: white;
+    border-radius: 12px;
+    padding: 10px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.review-item {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+    position: relative;
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 250px;
+}
+
+.avatar-img {
+    width: 45px;
+    height: 45px;
+    background: #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.user-text h4 {
+    font-size: 14px;
+    color: #333;
+}
+
+.user-text .date {
+    font-size: 11px;
+    color: #aaa;
+}
+
+.review-content {
+    flex: 1;
+}
+
+.user-rating {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.review-content p {
+    font-size: 13px;
+    color: #555;
+}
+
+.btn-more {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #999;
+    cursor: pointer;
+    padding: 10px;
+}
+
+/* Tambahan status aktif untuk tombol filter */
+.btn-star.active {
+    border-color: #4a90e2;
+    color: #4a90e2;
+    background: #f0f7ff;
+}
+
+.btn-star{
+    text-decoration: none;
+}
+
+.logout-modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.logout-box{
+    width: 300px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 30px 30px;
+    text-align: center;
+}
+
+.logout-box h2{
+    color: #4a90e2;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+.logout-actions{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.btn-yes,
+.btn-no{
+    width: 90px;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-yes{
+    background: #4a90e2;
+    color: white;
+    border: none;
+}
+
+.btn-no{
+    background: transparent;
+    color: #4a90e2;
+    border: 2px solid #4a90e2;
+}
+
+.btn-no:hover{
+    background: #eaf3ff;
+}
+
+.hidden{
+    display: none !important;
+}

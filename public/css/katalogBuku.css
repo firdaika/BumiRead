@@ -1,0 +1,343 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #d1d1d1;
+    color: #333;
+}
+
+/* Navbar: Search Bar di Tengah */
+.navbar {
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo, .nav-spacer {
+    flex: 1; /* Memberi bobot yang sama di kiri dan kanan agar tengahnya akurat */
+}
+
+.search-container {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.bumi { color: #4A90E2; }
+.read { color: #B3D9FF; }
+
+.logo-icon {
+    width: 80px;
+      height: auto;
+      margin-right: 25px;
+      margin: -10px;
+      padding-top: 15px;
+}
+
+
+/* Layout Utama */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Membuat Back Button sejajar di samping Card */
+.content-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.back-button{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    border: none;
+    background: transparent;
+}
+
+.icon-img {
+    width: 65%;
+    height: auto;
+}
+
+/* Main Card */
+.book-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+    z-index: 1;
+}
+
+.book-info-section {
+    display: flex;
+    padding: 40px;
+    gap: 50px;
+    width: 100%; /* Pastikan memenuhi card */
+}
+
+.book-left-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.book-cover {
+    width: 150px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.bookmark-btn{
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.icon-img-small {
+    width: 25px;
+    height: auto;
+}
+
+/* Detail & Rating */
+.book-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.book-title {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.book-author {
+    color: #888;
+    margin-bottom: 25px;
+}
+
+/* Memperbesar Gambar Bintang */
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.rating-img {
+    height: 80px; /* Sesuai gambar Desktop - 61, jangan terlalu raksasa */
+    width: auto;
+}
+
+.rating-number {
+    color: #f1c40f;
+    font-weight: bold;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.btn-pinjam {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 5px 25px;
+    border-radius: 35px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    width: fit-content;
+    box-shadow: 0 4px 8px rgba(74, 144, 226, 0.4);
+     text-decoration: none; /* hilangin garis bawah */
+}
+
+/* Accordion */
+.accordion {
+    width: 100%;
+    border-top: 1px solid #eee;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #eee;
+    display: block; /* Pastikan display block agar konten turun ke bawah */
+    padding: 0; /* Padding dipindah ke header dan content */
+}
+
+/* 2. HEADER: Tempat Label (Kiri) dan Panah (Kanan) */
+.accordion-header {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between; /* Ini yang mendorong panah ke kanan */
+    align-items: center;
+    cursor: pointer;
+    background-color: transparent;
+    transition: background 0.3s;
+}
+
+.accordion-header:hover {
+    background-color: #f9f9f9;
+}
+
+.accordion-header .label {
+    color: #777; /* Warna abu-abu sesuai style kamu */
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.arrow-icon {
+    width: 16px;
+    height: auto;
+    transition: transform 0.3s;
+}
+
+/* 3. KONTEN: Pastikan ini muncul di bawah, bukan di samping */
+.accordion-content {
+    padding: 0 40px 20px 40px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+    display: none; /* Default sembunyi agar rapi saat pertama buka */
+}
+
+.details-text p {
+    margin-bottom: 5px;
+}
+
+.details-text p strong {
+    color: #333;
+    display: inline-block;
+    width: 80px; /* Label detail sejajar */
+}
+
+/* Container untuk dropdown */
+.duration-container {
+    margin-bottom: 30px; /* Jarak ke tombol pinjam */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.duration-container label {
+    font-size: 14px;
+    color: #000000;
+    font-weight: 600;
+}
+
+/* Ubah bagian ini */
+.select-wrapper {
+    width: 230px; /* Lebarkan pembungkusnya sedikit */
+    padding-right: 30px; /* Ini akan memotong area klik select di sebelah kanan */
+    /* Opsional: Tambahkan overflow agar rapi */
+    overflow: hidden;
+}
+
+.status-select {
+    width: 100%; /* Dia akan dipaksa mengecil mengikuti lebar wrapper MINUS padding */
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    background-color: #f9f9f9;
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    display: block;
+}
+
+.status-select:focus {
+    border-color: #4a90e2;
+    background-color: white;
+}
+.status-select:hover {
+    border-color: #bdc3c7;
+}
+
+/* Styling Overlay Hitam 50% */
+.modal-overlay {
+    display: none; /* Sembunyi secara default */
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Hitam dengan transparansi 50% */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kotak Popup Abu-abu */
+.modal-popup {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    width: 500px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-message {
+    background-color: #a3a3a3; /* Warna abu-abu sesuai gambar */
+    color: white;
+    padding: 20px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Tombol di dalam Modal */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.modal-actions .btn-primary {
+    background-color: #4a90e2;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.modal-actions .btn-outline {
+    border: 1px solid #4a90e2;
+    color: #4a90e2;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.alert-error {
+    color: red;
+    font-weight: bold;
+}

@@ -1,0 +1,492 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 205px;
+    background-color: #0d1b3e;
+    color: white;
+     position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo-container {
+    background-color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #000;
+}
+
+.logo-icon {
+    width: 70px;
+      height: auto;
+      margin: -10px;
+      padding-top: 20px;
+}
+
+.logo-container h2 {
+    color: #4a90e2;
+    font-size: 20px;
+     padding-top: 6px;
+    font-weight: bold;
+}
+
+.logo-container h2 span {
+    color: #add3ff;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.sidebar nav ul li {
+    transition: 0.3s;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.sidebar nav ul li.active {
+    background-color: #5d9cec; /* Biru terang untuk aktif */
+    margin-top: -5px;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+}
+
+header {
+    background-color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000;
+    border-left: 1px solid #000;
+    height: 60px;
+    position: sticky;
+    top: 0;
+}
+
+header h1 {
+    color: #4a90e2;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Table Controls */
+.content-body {
+    padding: 30px;
+}
+
+.table-controls {
+    display: flex;
+    /* justify-content: flex-end akan mendorong semua isi di dalamnya ke kanan */
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+    width: 350px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border-radius: 20px;
+    border: 1px solid #7a7a7a; /* Menyesuaikan agar garis lebih terlihat seperti di gambar */
+    outline: none;
+}
+
+/* Table Styling */
+.table-container {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+thead {
+    background-color: #E2E8F0;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #EDF2F7;
+}
+
+th {
+    color: #4A5568;
+    font-weight: 600;
+}
+
+.bold {
+    font-weight: 600;
+}
+
+.modal-card {
+    background: white;
+    width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    padding: 25px;
+}
+
+/* Overlay Modal */
+.modal-overlay {
+    display: none; /* Sembunyikan default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Pastikan modal-card ada di dalam overlay */
+.modal-card {
+    display: block; /* Selalu block karena parentnya yang kita sembunyikan */
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Tombol Tutup Sederhana (Opsional) */
+.btn-close {
+    background: #ccc;
+    color: #333;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.btn-proses {
+    background: #4A90E2;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+        h2 {
+            color: #4A90E2;
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        /* Header Info */
+        .book-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .book-cover {
+            width: 80px;
+            height: 110px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .book-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .book-author {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Blue Info Box */
+        .info-box {
+            background-color: #D6E4F0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: #4A90E2;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .status-on-time {
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        /* Radio Custom */
+        .radio-group {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .radio-group:hover {
+            background-color: #f9f9f9;
+        }
+
+        .radio-group input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Denda Box */
+        .denda-box {
+            background-color: #D6E4F0;
+            padding: 12px;
+            border-radius: 6px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        /* Button */
+        .btn-submit {
+            background-color: #2ca02c;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn-submit:hover {
+            background-color: #248a24;
+        }
+
+    /* ... CSS sebelumnya tetap dipakai ... */
+
+    .return-notes-section {
+        margin-top: 20px;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        color: #666;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    /* Styling Radio Button agar mirip list di gambar */
+    .radio-option {
+        border: 1px solid #ddd;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .radio-option:hover {
+        background-color: #f8f9fa;
+    }
+
+    .radio-option input[type="radio"] {
+        margin-right: 12px;
+        width: 18px;
+        height: 18px;
+    }
+
+    .radio-label {
+        margin-bottom: 0 !important;
+        cursor: pointer;
+        flex: 1;
+    }
+
+    /* Box Denda Abu-abu muda seperti di gambar */
+    .denda-box {
+        background-color: #e9ecef;
+        padding: 12px;
+        border-radius: 6px;
+        color: #495057;
+        font-weight: bold;
+        min-height: 20px;
+    }
+
+    .btn-submit {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .btn-close {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+.logout-modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.logout-box{
+    width: 300px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 30px 30px;
+    text-align: center;
+}
+
+.logout-box h2{
+    color: #4a90e2;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+.logout-actions{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.btn-yes,
+.btn-no{
+    width: 90px;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-yes{
+    background: #4a90e2;
+    color: white;
+    border: none;
+}
+
+.btn-yes:hover{
+    background: #357bd8;
+}
+
+.btn-no{
+    background: transparent;
+    color: #4a90e2;
+    border: 2px solid #4a90e2;
+}
+
+.btn-no:hover{
+    background: #eaf3ff;
+}
+
+.hidden{
+    display: none !important;
+}
+

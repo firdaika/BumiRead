@@ -1,0 +1,704 @@
+/* ==========================================================================
+   1. GLOBAL & RESET STYLING
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 205px;
+    background-color: #0d1b3e;
+    color: white;
+    /* Tambahkan 3 baris di bawah ini */
+    position: sticky;
+    top: 0;
+    height: 100vh; /* Memastikan tinggi sidebar pas seukuran layar */
+}
+
+.logo-container {
+    background-color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #000;
+}
+
+.logo-icon {
+    width: 70px;
+      height: auto;
+      margin: -10px;
+      padding-top: 20px;
+}
+
+.logo-container h2 {
+    color: #4a90e2;
+    font-size: 20px;
+     padding-top: 6px;
+    font-weight: bold;
+}
+
+.logo-container h2 span {
+    color: #add3ff;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.sidebar nav ul li {
+    transition: 0.3s;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.sidebar nav ul li.active {
+    background-color: #5d9cec; /* Biru terang untuk aktif */
+    margin-top: -5px;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+}
+
+header {
+    background-color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000;
+    border-left: 1px solid #000;
+    height: 60px;
+}
+
+header h1 {
+    color: #4a90e2;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Table Controls */
+.content-body {
+    padding: 30px;
+}
+
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+/* ==========================================================================
+   4. BREADCRUMB & TOP ACTIONS
+   ========================================================================== */
+.breadcrumb-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.breadcrumbs {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.breadcrumbs i {
+    font-size: 10px;
+    margin: 0 6px;
+    color: #cbd5e1;
+}
+
+.breadcrumbs .current {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-back {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-save-banner {
+    background-color: #1d4ed8;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Base Card UI Component */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px; /* Jarak vertikal antar bagian */
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+.card-title .subtitle {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+/* ==========================================================================
+   5. BUAT BANNER NEW FORM STYLING
+   ========================================================================== */
+.form-grid-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; /* Membagi upload kiri dan kolom teks kanan */
+    gap: 30px;
+}
+
+/* Upload Area (Kiri) */
+.upload-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.upload-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 2px;
+}
+
+.upload-hint {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.upload-box {
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 28px 15px;
+    text-align: center;
+    cursor: pointer;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.upload-box:hover {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+}
+
+.upload-box i {
+    font-size: 26px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.upload-box p {
+    font-size: 12px;
+    color: #334155;
+}
+
+.upload-box p span {
+    color: #64748b;
+}
+
+.upload-box small {
+    display: block;
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+/* Input Fields Area (Kanan) */
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.form-grid-inputs input[type="text"],
+.form-grid-inputs textarea,
+.form-grid-inputs select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #334155;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-grid-inputs input:focus,
+.form-grid-inputs textarea:focus,
+.form-grid-inputs select:focus {
+    border-color: #2563eb;
+}
+
+.form-grid-inputs textarea {
+    height: 85px;
+    resize: none;
+}
+
+/* Baris Bawah Split (Urutan & Status) */
+.form-row-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.char-count, .field-hint {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.char-count {
+    text-align: right;
+}
+
+/* ==========================================================================
+   6. LIVE PREVIEW BANNER (Rasio Landscape Melebar Penuh)
+   ========================================================================== */
+/* ==========================================================================
+   LIVE PREVIEW BANNER
+   ========================================================================== */
+
+.hero-banner {
+    width: 100%;
+    min-height: 320px;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 50px 70px;
+
+    background-color: #1e293b;
+}
+
+.hero-content {
+    width: 55%;
+    color: white;
+}
+
+.hero-quote {
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+
+    color: rgba(255,255,255,0.92);
+}
+
+.hero-content h3 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+
+    color: white;
+}
+
+.hero-images {
+    width: 35%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-images img {
+    width: 240px;
+
+    border-radius: 18px;
+
+    object-fit: cover;
+
+    transform: rotate(-8deg);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.35);
+}
+
+.empty-preview {
+    width: 100%;
+    padding: 60px 20px;
+
+    border-radius: 16px;
+
+    background-color: #f8fafc;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    border: 1px dashed #cbd5e1;
+}
+
+.alert-info {
+    margin-top: 16px;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   7. DAFTAR BANNER - TABEL DATA STYLING
+   ========================================================================== */
+.table-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.table-header-flex .card-title {
+    margin-bottom: 0;
+}
+
+.btn-add-banner {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #2563eb;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.table-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+thead {
+    background-color: #E2E8F0;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #EDF2F7;
+}
+
+th {
+    color: #4A5568;
+    font-weight: 600;
+}
+
+.bold {
+    font-weight: 600;
+}
+
+/* Thumbnail preview mini di dalam baris tabel */
+.table-preview-img {
+    width: 150px;
+    height: 50px;
+    border-radius: 6px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #e2e8f0;
+}
+
+.text-muted {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Badges Status */
+
+
+.badge-success {
+    color: #065f46;
+    text-shadow: #065f46 1px 1px 2px;
+}
+
+.badge-secondary {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.badge-danger {
+    text-shadow: #dc2626 1px 1px 2px;
+    color: #dc2626;
+}
+
+/* Action Buttons (Edit / Delete) */
+.action-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-action {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-action.edit {
+    background-color: #eff6ff;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.btn-action.delete {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.btn-cancel-edit {
+    text-decoration: none;
+    color: #dc2626;
+    margin-top: 5px;
+}
+
+.delete-wrapper{
+    position: relative;
+}
+
+.delete-popup{
+    position: absolute;
+
+    right: 0;
+    top: 55px;
+
+    width: 260px;
+
+    background: #fff;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.12);
+
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition: 0.25s ease;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.delete-popup.active{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.delete-title{
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.delete-desc{
+    font-size: 14px;
+    line-height: 1.6;
+    color: #6b7280;
+}
+
+.delete-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-cancel-delete{
+    border: none;
+
+    background: #f3f4f6;
+    color: #374151;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-confirm-delete{
+    border: none;
+
+    background: #ef4444;
+    color: white;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.logout-modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.logout-box{
+    width: 300px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 30px 30px;
+    text-align: center;
+}
+
+.logout-box h2{
+    color: #4a90e2;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+.logout-actions{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.btn-yes,
+.btn-no{
+    width: 90px;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-yes{
+    background: #4a90e2;
+    color: white;
+    border: none;
+}
+
+.btn-yes:hover{
+    background: #357bd8;
+}
+
+.btn-no{
+    background: transparent;
+    color: #4a90e2;
+    border: 2px solid #4a90e2;
+}
+
+.btn-no:hover{
+    background: #eaf3ff;
+}
+
+.hidden{
+    display: none !important;
+}

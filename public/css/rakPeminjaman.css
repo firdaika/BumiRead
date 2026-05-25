@@ -1,0 +1,343 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #d1d1d1;
+}
+
+
+/* Navbar: Search Bar di Tengah */
+.navbar {
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 10px; /* Tambahkan padding samping agar tidak nempel ke ujung layar */
+    border-bottom: 1px solid #eee;
+}
+
+.search-container {
+    flex: 0 1;
+    display: flex;
+    justify-content: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+    flex: 1;
+}
+
+.bumi { color: #4A90E2; }
+.read { color: #B3D9FF; }
+
+.logo-icon {
+    width: 80px;
+      height: auto;
+      margin: -10px;
+      padding-top: 15px;
+}
+
+.search-bar input {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    width: 350px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #4A90E2;
+    font-weight: bold;
+    font-size: 16px;
+    margin-right: 320px;
+    margin-top: 15px;
+}
+
+/* Sub-Header (Judul Halaman) */
+.sub-header {
+    background-color: white;
+    padding: 0 40px;
+    border-bottom: 1px solid #ccc;
+}
+
+.sub-nav-content {
+    display: flex;
+    align-items: center;
+}
+
+.page-title {
+    width: 250px; /* WAJIB sama dengan lebar .logo di atas */
+    color: #4A90E2;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.tabs-container {
+    flex: 1; /* Biar sejajar dengan .search-container */
+    display: flex;
+    justify-content: center; /* Menaruh tabs di tengah, lurus di bawah search bar */
+}
+
+.tabs {
+    display: flex;
+    gap: 40px;
+    width: 350px; /* WAJIB sama dengan lebar input search bar */
+    justify-content: flex-start; /* Tab mulai dari kiri sejajar awal search bar */
+    margin-left: 250px;
+}
+
+.tab {
+    text-decoration: none;
+    color: #a0a0a0;
+    font-size: 13px;
+    padding: 15px 0;
+    position: relative;
+    font-weight: lighter;
+}
+
+.tab.active {
+    color: #333;
+    font-weight: bold;
+    font-weight: lighter;
+}
+
+.tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #333;
+}
+
+/* Container Notifikasi */
+.content-area {
+    padding: 30px 40px;
+}
+
+.book-card {
+   background-color: white;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.peminjaman-card:last-child {
+    margin-bottom: 0;
+}
+
+
+.book-info {
+    display: flex;
+    gap: 25px;
+    text-decoration: none;
+}
+
+.book-cover {
+    width: 80px;
+    object-fit: cover;
+    margin-left: 20px;
+    border-radius: 2px;
+}
+
+.book-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 5px;
+    color: #000;
+}
+
+.card-actions {
+    align-self: flex-end; /* Ikon print di pojok kanan bawah */
+    margin-right: 15px;
+    margin-bottom: 5px;
+}
+
+.print-trigger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.printer-img {
+    width: 25px;
+    height: auto;
+    transition: transform 0.2s;
+}
+
+.print-trigger-btn:hover .printer-img {
+    transform: scale(1.1);
+}
+
+.info-group {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.label { color: #888; }
+.value { font-weight: bold; text-align: right; }
+
+.line-separator {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 15px 0;
+}
+
+/* Sembunyikan modal secara default */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Overlay 50% */
+    display: none; /* Disembunyikan dulu */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Munculkan modal ketika class 'active' ditambahkan */
+.overlay.active {
+    display: flex;
+}
+
+.modal-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 500px;
+    position: relative;
+    animation: fadeIn 0.3s ease; /* Animasi muncul halus */
+    margin-bottom: 20px;
+}
+
+.modal-card:last-child {
+    margin-bottom: 0;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+}
+
+.line-separator {
+    border: 0;
+    border-top: 1px solid #eee;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    width: 60px;
+    height: auto;
+    margin-left: -20px;
+    margin-top: -15px;
+}
+
+.brand-text {
+   color: #4A90E2;
+   margin-left: -7px;
+   margin-top: -25px;
+   font-weight: bold;
+}
+
+.blue-light {
+    color: #B3D9FF;
+}
+
+.title-main {
+    color: #4A90E2;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: -45px;
+}
+
+.label {
+    color: #888;
+    font-weight: medium;
+    margin-top: 10px;
+}
+
+.value {
+    color: #000000;
+    font-weight: bold;
+    margin-top: 10px;
+    text-align: left; /* Memaksa teks rata kiri */
+    width: 65%; /* Membuat lebar sesuai dengan lebar modal */
+}
+
+.print-img {
+    width: 25px;
+    height: auto;
+    transition: transform 0.2s;
+    margin-left: 400px;
+    margin-top: 20px;
+}
+
+.btn-ulasan {
+    background-color: #4a90e2 !important; /* Pakai !important kalau masih bandel */
+    color: white !important;
+    border: none;
+    padding: 4px 14px;
+    margin-top: 40px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    width: fit-content;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-ulasan a {
+    color: white !important;
+    text-decoration: none;
+}
+
+/* Efek pas disorot biar makin kelihatan kaya tombol */
+.btn-ulasan:hover {
+    background-color: #357abd !important;
+    transform: translateY(-1px);
+}
+
+@media print {
+
+
+}
+

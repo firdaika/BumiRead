@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+}
+
+.container {
+    display: flex;
+    width: 850px;
+    height: 550px;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Bagian Kiri */
+.left-section {
+    flex: 1;
+    background-image: url('../asset/masukdaftar.jpeg'); /* Gambar perpustakaan */
+    background-size: cover;
+    border-radius: 30px;
+    background-position: center;
+    position: relative;
+}
+
+.overlay {
+    background: rgba(179, 217, 255, 0.50); /* Overlay biru transparan */
+    height: 100%;
+    width: 100%;
+    padding: 40px;
+    border-radius: 30px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.top-nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    padding-top: 50px;
+}
+
+.btn-daftar-alt {
+    background: white;
+    color: #467dc4;
+    padding: 10px 10px;
+    border-radius: 25px 0 0 25px; /* Sisi kanan lurus sesuai gambar */
+    margin-right: -40px; /* Menempel ke pinggir */
+}
+
+.link-masuk {
+    margin-right: -25px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+
+}
+
+.content-text {
+    text-align: center;
+}
+
+.content-text h1 {
+    font-size: 2.0rem;
+    letter-spacing: 1px;
+}
+
+.content-text p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    opacity: 0.9;
+    padding-bottom: 190px;
+}
+
+/* Bagian Kanan */
+.right-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+}
+
+.form-container h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-bottom: 1.5px solid #333;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+}
+
+.input-group input::placeholder {
+    color: #999;
+}
+
+.btn-primary {
+    width: 180px;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #5897e2;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(88, 151, 226, 0.4);
+    transition: background 0.3s;
+}
+
+ select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+ .alamat-btn{
+    background-color: #C6E2FF;
+    width: 150px;
+    border-radius: 5px;
+    border: none;
+    padding: 5px;
+ }
+
+.btn-primary:hover {
+    background-color: #467dc4;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        width: 95%;
+        height: auto;
+    }
+    .left-section {
+        height: 300px;
+    }
+}

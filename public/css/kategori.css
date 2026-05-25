@@ -1,0 +1,620 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 10px; /* Samakan dengan dashboard */
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+    /* Hilangkan flex: 1 agar tidak mendorong ke kanan */
+}
+
+.bumi{
+    color: #4A90E2;
+}
+
+.read {
+    color: #B3D9FF;
+}
+
+.logo-icon {
+    width: 80px;
+      height: auto;
+      margin-right: 25px;
+      margin: -10px;
+      padding-top: 15px;
+}
+
+.nav-center {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Samakan dengan dashboard */
+    justify-content: center;
+    flex-grow: 1; /* Ini yang bikin dia ngisi ruang tengah */
+}
+
+.search-bar input {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    width: 300px; /* Kunci di 300px sesuai dashboard kamu */
+}
+
+.search-bar input:focus {
+    border-color: #4A90E2;
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+}
+
+.nav-center {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Jarak antara dropdown kategori dan search bar */
+    flex: 2; /* Memberikan ruang lebih besar untuk area pencarian */
+    justify-content: center;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* Hilangkan flex: 1 agar tidak narik paksa ke kiri */
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #4A90E2;
+    font-weight: bold;
+    font-size: 16px;
+    margin-right: 50px; /* Sesuaikan dengan style dashboard kamu */
+    margin-top: 15px;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-outline {
+    background: none;
+    border: 1px solid #4A90E2;
+    color: #4A90E2;
+    padding: 8px 20px;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.dropdown {
+     color: #4A90E2;
+     /* cursor: pointer;
+     font-weight: 500; */
+     /* white-space: nowrap; */
+     position: relative;
+}
+
+/* BOX DROPDOWN */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 2px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    /* position: absolute;
+    display: none; */
+    gap: 50px; /* jarak antar kolom */
+}
+
+/* bikin jadi 2 kolom */
+.dropdown-menu.show {
+    display: flex;
+    /* flex-direction: row; */
+}
+
+.dropdown-toggle {
+    cursor: pointer;
+    /* user-select: none; */
+}
+
+
+/* isi kolom */
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* link kategori */
+.column a {
+    text-decoration: none;
+    color: #4A90E2;
+    font-size: 14px;
+}
+
+/* Hero Banner */
+.hero-banner {
+    background: linear-gradient(rgba(0, 50, 100, 0.7), rgba(0, 50, 100, 0.7)), url('underwater-bg.jpg');
+    background-size: cover;
+    height: 300px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: white;
+    padding: 40px;
+    margin-bottom: 30px;
+}
+
+.hero-quote {
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.btn-large {
+    padding: 15px 40px;
+    border-radius: 8px;
+    border: none;
+    background-color: #C6E2FF;
+    color: #4A90E2;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-large.active {
+    background-color: #4A90E2;
+    color: white;
+}
+
+/* Book Sections */
+.book-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    color: #4A90E2;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+/* --- PERBAIKAN CARD AGAR PAS DENGAN BUKU --- */
+
+.book-grid {
+    display: grid;
+    /* Kita perkecil ukuran kolomnya agar kartu tidak melebar ke samping */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.book-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    padding: 12px; /* Padding dikurangi sedikit agar lebih compact */
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 180px; /* Batasi lebar maksimal kartu */
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.book-cover img {
+    width: 100%;
+    /* Hapus tinggi kaku (height: 250px) agar dia mengikuti proporsi asli buku */
+    height: auto;
+    aspect-ratio: 2 / 3; /* Ini rahasianya: memaksa kotak gambar punya rasio buku (2:3) */
+
+    /* Pakai cover lagi, tapi dengan aspect-ratio dia tidak akan memotong banyak */
+    object-fit: cover;
+    margin-bottom: 12px;
+    background-color: #f5f5f5;
+    display: block;
+}
+
+.book-info {
+    text-align: left;
+}
+
+.book-info h4 {
+    overflow: hidden;
+    display: -webkit-box; /* Wajib ada */
+    -webkit-box-orient: vertical; /* Wajib ada */
+    /* Tambahan agar rapi */
+    line-height: 1.4em;
+    max-height: 2.8em; /* 1.4 x 2 baris */
+}
+
+.book-info p {
+    font-size: 0.75rem;
+    color: #999;
+    text-transform: capitalize;
+}
+
+/* Footer */
+/* Footer */
+.footer {
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #eee;
+    padding: 20px 0; /* Memberikan ruang vertikal yang cukup seperti di gambar */
+}
+
+/* Kontainer pembungkus agar konten tidak terlalu mentok ke layar */
+.footer-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Menjaga logo dan teks kanan seimbang di tengah secara vertikal */
+}
+
+/* Sisi Kiri: Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+    margin-bottom: -55px;
+}
+
+.footer-logo img {
+    width: 80px;
+      height: auto;
+      margin-right: 25px;
+      margin: -10px;
+      padding-top: 15px;
+}
+
+/* Sisi Kanan: Flexbox Vertikal */
+.footer-content-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Memastikan semua konten kanan rata kanan */
+    gap: 15px; /* Jarak antara alamat dan teks © 2026 BumiRead */
+    text-align: right;
+}
+
+/* Gaya Teks Alamat */
+.footer-address {
+    font-style: normal; /* Menghilangkan efek miring bawaan tag <address> */
+    color: #888888;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Gaya Teks Copyright */
+.footer-copyright {
+    color: #888888;
+    font-size: 14px;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Responsif untuk tampilan Mobile/HP */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .footer-content-right {
+        align-items: center;
+        text-align: center;
+    }
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Hitam transparan */
+    backdrop-filter: blur(8px);    /* EFEK BLUR */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Modal Card */
+.modal-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.modal-card h3 {
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+
+/* Container Tombol Role */
+.role-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Styling Umum Tombol */
+.btn {
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+/* Warna Spesifik Sesuai Gambar */
+.admin {
+    background-color: #4285f4;
+    color: white;
+    padding: 10px 10px;
+    border-radius: 10px
+}
+
+.petugas {
+    background-color: #bbdefb;
+    color: #0d47a1;
+     padding: 10px 10px;
+    border-radius: 10px
+}
+
+.peminjam {
+    background-color: #e0e0e0;
+    color: #424242;
+     padding: 10px 10px;
+    border-radius: 10px
+}
+
+.btn:hover {
+    filter: brightness(90%);
+}
+
+.btn-close {
+    margin-top: 20px;
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Class pembantu untuk sembunyikan modal */
+.hidden {
+    display: none;
+}
+
+/* Kartu Luar (Biru Muda) */
+.profile-card {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 320px;
+    background-color: #cce3ff; /* Warna biru muda bingkai */
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+/* Kartu Dalam (Biru Tua Gradasi) */
+.profile-header {
+    background: linear-gradient(180deg, #4a90e2 0%, #2c5da0 100%);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+}
+
+/* Baris Foto & Nama */
+/* Baris Foto & Nama (SUDAH DIPERBAIKI) */
+/* Baris Foto & Nama (DIPERBAIKI TOTAL Jaraknya) */
+.profile-info-top {
+    display: flex ; /* Gunakan flex untuk jejer samping */
+    flex-direction: row ; /* Paksa ke samping */
+    align-items: flex-start ; /* Alinasi atas lurus ke puncak foto */
+
+    /* INI KUNCINYA: Jarak diperbesar ekstrem dari 12px ke 30px */
+    gap: 20px ;
+
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.user-detail {
+    display: flex ;
+    flex-direction: column ; /* Nama di atas, Email di bawah */
+
+    /* Hilangkan margin-left yang tadi nyasar/double */
+    margin: 0 ;
+
+    /* Tarik sedikit ke atas agar visual huruf 'f' sejajar puncak lingkaran foto */
+    margin-top: -3px ;
+
+    text-align: left;
+}
+
+.user-detail h4 {
+    color: white;
+    /* Hilangkan margin individual yang merusak struktur */
+    margin-top: 15px ;
+    padding: 0 ;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.user-detail p {
+    color: rgba(255, 255, 255, 0.8);
+    /* Jarak antara nama dan email */
+    margin-top: 5px;
+    padding: 0 ;
+    font-size: 11px;
+    text-decoration: underline;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1);
+}
+
+/* Container untuk posisi relatif */
+.user-container {
+    position: relative;
+    display: inline-block;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Container untuk posisi relatif */
+.user-container {
+    position: relative;
+    display: inline-block;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Container Utama */
+.user-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* Pastikan Avatar tidak ada margin-right */
+.card-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    align-items: center;
+    flex-shrink: 0; /* Mencegah foto gepeng */
+    margin-left: 15px ;
+}
+
+.profile-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+
+.btn-logout-small {
+    background: white;
+    border: none;
+    color: #555;
+    padding: 5px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-view-profile {
+    display: block ;
+    background: white ;
+    color: #4a90e2 ;
+    padding: 5px 15px ; /* Diperlebar biar lebih lonjong */
+    border-radius: 25px ;
+    text-decoration: none ;
+    font-size: 13px ;
+    text-align: left ;
+
+    /* JARAK ATAS: Pastikan ada jarak dari area email di atasnya */
+    margin-top: 5px ;
+
+    /* Agar tombol berada di tengah kotak biru tua */
+    align-self: center ;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.book-card-link{
+    text-decoration: none;
+    color: inherit;
+}
