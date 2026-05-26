@@ -79,7 +79,6 @@
 
                 </div>
 
-                {{-- FORM --}}
                 <div class="card banner-form-card">
 
                     <h3 class="card-title">
@@ -112,7 +111,7 @@
 
                             <div class="upload-section">
 
-                                {{-- BACKGROUND --}}
+
                                 <div class="upload-group">
 
                                     <label>
@@ -148,7 +147,7 @@
 
                                 </div>
 
-                                {{-- COVER --}}
+
                                 <div class="upload-group">
 
                                     <label>
@@ -188,7 +187,6 @@
 
                             <div class="input-section">
 
-                                {{-- JUDUL --}}
                                 <div class="form-group">
 
                                     <label>
@@ -211,7 +209,6 @@
 
                                 </div>
 
-                                {{-- QUOTE --}}
                                 <div class="form-group">
 
                                     <label>
@@ -232,7 +229,7 @@
 
                                 <div class="form-row-split">
 
-                                    {{-- URUTAN --}}
+
                                     <div class="form-group">
 
                                         <label>
@@ -252,7 +249,7 @@
 
                                     </div>
 
-                                    {{-- STATUS --}}
+
                                     <div class="form-group">
 
                                         <label>
@@ -299,7 +296,7 @@
 
                 </div>
 
-                {{-- PREVIEW --}}
+
                     <div class="card banner-preview-card">
 
                         <h3 class="card-title">
@@ -376,7 +373,7 @@
 
                     </div>
 
-                {{-- TABLE --}}
+             
                 <div class="card table-card">
 
                     <div class="table-header-flex">
@@ -758,7 +755,7 @@ const logoutBtn = document.getElementById('logoutBtn');
 const logoutModal = document.getElementById('logoutModal');
 const cancelLogout = document.getElementById('cancelLogout');
 
-/* Buka popup */
+
 logoutBtn.addEventListener('click', function(e){
 
     e.preventDefault();
@@ -767,7 +764,7 @@ logoutBtn.addEventListener('click', function(e){
 
 });
 
-/* Tutup popup */
+
 cancelLogout.addEventListener('click', function(){
 
     logoutModal.classList.add('hidden');

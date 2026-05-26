@@ -119,7 +119,6 @@ function getLocation() {
             const isKotaBogor = city.includes('bogor');
             const isKabBogor = county.includes('bogor');
 
-            // 🔥 LOGIKA CEKLIS / WARNING
             if (!isKotaBogor && !isKabBogor) {
                 status.innerText = "❌ Lokasi di luar Bogor";
             }

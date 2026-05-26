@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('nama');
             $table->string('email')->unique();
-            $table->string('password'); // bukan sandi
+            $table->string('password'); 
             $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
-            $table->string('foto')->nullable(); // bisa kosong
+            $table->string('foto')->nullable();
             $table->timestamps();
         });
     }

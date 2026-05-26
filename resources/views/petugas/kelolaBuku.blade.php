@@ -202,17 +202,14 @@ use Illuminate\Support\Str;
     const btnOpen = document.getElementById("openModal");
     const btnClose = document.getElementById("closeModal");
 
-    // Buka modal saat tombol + Buku diklik
     btnOpen.onclick = function() {
         modal.style.display = "block";
     }
 
-    // Tutup modal saat tombol Batal diklik
     btnClose.onclick = function() {
         modal.style.display = "none";
     }
 
-    // Tutup modal jika user klik area hitam di luar form
     window.onclick = function(event) {
         if (event.target == modal) {
             modal.style.display = "none";
@@ -223,7 +220,6 @@ use Illuminate\Support\Str;
 const logoutModal = document.getElementById('logoutModal');
 const cancelLogout = document.getElementById('cancelLogout');
 
-/* Buka popup */
 logoutBtn.addEventListener('click', function(e){
 
     e.preventDefault();

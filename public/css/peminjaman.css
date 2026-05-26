@@ -98,14 +98,12 @@ header h1 {
     font-weight: bold;
 }
 
-/* Table Controls */
 .content-body {
     padding: 30px;
 }
 
 .table-controls {
     display: flex;
-    /* justify-content: flex-end akan mendorong semua isi di dalamnya ke kanan */
     justify-content: flex-end;
     align-items: center;
     margin-bottom: 20px;
@@ -113,18 +111,17 @@ header h1 {
 
 .search-box {
     position: relative;
-    width: 350px;
+    width: 300px;
 }
 
 .search-box input {
     width: 100%;
-    padding: 10px 15px 10px 40px;
+    padding: 10px 10px 10px 35px;
     border-radius: 20px;
-    border: 1px solid #7a7a7a; /* Menyesuaikan agar garis lebih terlihat seperti di gambar */
+    border: 1px solid #ccc;
     outline: none;
 }
 
-/* Table Styling */
 .table-container {
     background-color: white;
     border-radius: 8px;
@@ -166,9 +163,8 @@ th {
     padding: 25px;
 }
 
-/* Overlay Modal */
 .modal-overlay {
-    display: none; /* Sembunyikan default */
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
@@ -180,14 +176,12 @@ th {
     align-items: center;
 }
 
-/* Pastikan modal-card ada di dalam overlay */
 .modal-card {
-    display: block; /* Selalu block karena parentnya yang kita sembunyikan */
+    display: block;
     max-height: 90vh;
     overflow-y: auto;
 }
 
-/* Tombol Tutup Sederhana (Opsional) */
 .btn-close {
     background: #ccc;
     color: #333;
@@ -215,7 +209,6 @@ th {
             font-size: 22px;
         }
 
-        /* Header Info */
         .book-section {
             display: flex;
             gap: 15px;
@@ -240,7 +233,6 @@ th {
             font-size: 14px;
         }
 
-        /* Blue Info Box */
         .info-box {
             background-color: #D6E4F0;
             border-radius: 8px;
@@ -272,7 +264,6 @@ th {
             display: block;
         }
 
-        /* Form Styling */
         .form-group {
             margin-bottom: 15px;
         }
@@ -293,7 +284,6 @@ th {
             box-sizing: border-box;
         }
 
-        /* Radio Custom */
         .radio-group {
             border: 1px solid #ccc;
             border-radius: 6px;
@@ -315,7 +305,6 @@ th {
             height: 18px;
         }
 
-        /* Denda Box */
         .denda-box {
             background-color: #D6E4F0;
             padding: 12px;
@@ -324,7 +313,6 @@ th {
             margin-bottom: 20px;
         }
 
-        /* Button */
         .btn-submit {
             background-color: #2ca02c;
             color: white;
@@ -340,7 +328,6 @@ th {
             background-color: #248a24;
         }
 
-    /* ... CSS sebelumnya tetap dipakai ... */
 
     .return-notes-section {
         margin-top: 20px;
@@ -360,7 +347,6 @@ th {
         font-size: 14px;
     }
 
-    /* Styling Radio Button agar mirip list di gambar */
     .radio-option {
         border: 1px solid #ddd;
         padding: 10px;
@@ -388,7 +374,6 @@ th {
         flex: 1;
     }
 
-    /* Box Denda Abu-abu muda seperti di gambar */
     .denda-box {
         background-color: #e9ecef;
         padding: 12px;

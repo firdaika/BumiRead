@@ -12,7 +12,7 @@ class ProfileController extends Controller
 {
   public function profile()
     {
-        return view('profile'); // tidak perlu kirim $user
+        return view('profile'); 
     }
 
     public function update(Request $request)

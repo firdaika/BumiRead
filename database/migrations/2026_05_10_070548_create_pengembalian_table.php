@@ -23,22 +23,17 @@ return new class extends Migration
 
             $table->string('email_peminjam');
 
-            // USER AJUKAN PENGEMBALIAN
             $table->date('tanggal_pengajuan');
 
-            // PETUGAS MENERIMA BUKU
             $table->date('tanggal_dikembalikan')
                 ->nullable();
 
-            // KONDISI BUKU
             $table->string('kondisi')
                 ->nullable();
 
-            // TOTAL DENDA
             $table->integer('denda')
                 ->default(0);
 
-            // TELAT BERAPA HARI
             $table->integer('telat_hari')
                 ->default(0);
 

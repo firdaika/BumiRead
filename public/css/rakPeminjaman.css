@@ -9,14 +9,12 @@ body {
     background-color: #d1d1d1;
 }
 
-
-/* Navbar: Search Bar di Tengah */
 .navbar {
     background-color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0px 10px; /* Tambahkan padding samping agar tidak nempel ke ujung layar */
+    padding: 0px 10px;
     border-bottom: 1px solid #eee;
 }
 
@@ -67,7 +65,6 @@ body {
     margin-top: 15px;
 }
 
-/* Sub-Header (Judul Halaman) */
 .sub-header {
     background-color: white;
     padding: 0 40px;
@@ -80,23 +77,23 @@ body {
 }
 
 .page-title {
-    width: 250px; /* WAJIB sama dengan lebar .logo di atas */
+    width: 250px;
     color: #4A90E2;
     font-size: 16px;
     font-weight: bold;
 }
 
 .tabs-container {
-    flex: 1; /* Biar sejajar dengan .search-container */
+    flex: 1;
     display: flex;
-    justify-content: center; /* Menaruh tabs di tengah, lurus di bawah search bar */
+    justify-content: center;
 }
 
 .tabs {
     display: flex;
     gap: 40px;
-    width: 350px; /* WAJIB sama dengan lebar input search bar */
-    justify-content: flex-start; /* Tab mulai dari kiri sejajar awal search bar */
+    width: 350px;
+    justify-content: flex-start;
     margin-left: 250px;
 }
 
@@ -125,7 +122,6 @@ body {
     background-color: #333;
 }
 
-/* Container Notifikasi */
 .content-area {
     padding: 30px 40px;
 }
@@ -166,7 +162,7 @@ body {
 }
 
 .card-actions {
-    align-self: flex-end; /* Ikon print di pojok kanan bawah */
+    align-self: flex-end;
     margin-right: 15px;
     margin-bottom: 5px;
 }
@@ -207,21 +203,19 @@ body {
     margin: 15px 0;
 }
 
-/* Sembunyikan modal secara default */
 .overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Overlay 50% */
-    display: none; /* Disembunyikan dulu */
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
     justify-content: center;
     align-items: center;
     z-index: 9999;
 }
 
-/* Munculkan modal ketika class 'active' ditambahkan */
 .overlay.active {
     display: flex;
 }
@@ -232,7 +226,7 @@ body {
     border-radius: 12px;
     width: 500px;
     position: relative;
-    animation: fadeIn 0.3s ease; /* Animasi muncul halus */
+    animation: fadeIn 0.3s ease;
     margin-bottom: 20px;
 }
 
@@ -295,8 +289,8 @@ body {
     color: #000000;
     font-weight: bold;
     margin-top: 10px;
-    text-align: left; /* Memaksa teks rata kiri */
-    width: 65%; /* Membuat lebar sesuai dengan lebar modal */
+    text-align: left;
+    width: 65%;
 }
 
 .print-img {
@@ -308,7 +302,7 @@ body {
 }
 
 .btn-ulasan {
-    background-color: #4a90e2 !important; /* Pakai !important kalau masih bandel */
+    background-color: #4a90e2 !important;
     color: white !important;
     border: none;
     padding: 4px 14px;
@@ -330,7 +324,6 @@ body {
     text-decoration: none;
 }
 
-/* Efek pas disorot biar makin kelihatan kaya tombol */
 .btn-ulasan:hover {
     background-color: #357abd !important;
     transform: translateY(-1px);

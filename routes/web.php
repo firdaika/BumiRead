@@ -179,6 +179,11 @@ Route::post('/updateStatus/{id}', [BukuController::class, 'updateStatus'])
 Route::post('/tambahBuku', [BukuController::class, 'store'])->name('tambahBuku');
 Route::post('/tambahKategori', [KategoriController::class, 'store'])
     ->name('tambahKategori');
+    Route::post('/updateBuku/{id}', [BukuController::class, 'updateBuku'])
+    ->name('updateBuku');
+
+Route::delete('/hapusBuku/{id}', [BukuController::class, 'hapusBuku'])
+    ->name('hapusBuku');
 
 
 //PEMINJAMAN

@@ -48,15 +48,12 @@ body {
       padding-top: 15px;
 }
 
-
-/* Layout Utama */
 .container {
     max-width: 1000px;
     margin: 40px auto;
     padding: 0 20px;
 }
 
-/* Membuat Back Button sejajar di samping Card */
 .content-wrapper {
     display: flex;
     align-items: flex-start;
@@ -71,7 +68,7 @@ body {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    flex-shrink: 0; /* Menjaga agar tombol tidak gepeng */
+    flex-shrink: 0;
 }
 
 .icon-img {
@@ -79,22 +76,21 @@ body {
     height: auto;
 }
 
-/* Main Card */
 .book-card {
     background: white;
     border-radius: 15px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     overflow: hidden;
     flex-grow: 1;
-    display: flex; /* Tambahkan ini */
-    flex-direction: column; /* Biar isinya numpuk ke bawah (info dulu, baru accordion) */
+    display: flex;
+    flex-direction: column;
 }
 
 .book-info-section {
     display: flex;
     padding: 40px;
     gap: 50px;
-    width: 100%; /* Pastikan memenuhi card */
+    width: 100%;
 }
 
 .book-left-column {
@@ -137,25 +133,23 @@ body {
     cursor: pointer;
     width: fit-content;
     box-shadow: 0 4px 8px rgba(74, 144, 226, 0.4);
-     text-decoration: none; /* hilangin garis bawah */
+     text-decoration: none;
     margin-top: 85px;
 }
 
-/* Styling Overlay Hitam 50% */
 .modal-overlay {
-    display: none; /* Sembunyi secara default */
+    display: none;
     position: fixed;
     z-index: 9999;
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Hitam dengan transparansi 50% */
+    background-color: rgba(0, 0, 0, 0.5);
     justify-content: center;
     align-items: center;
 }
 
-/* Kotak Popup Abu-abu */
 .modal-popup {
     background-color: #fff;
     padding: 40px;
@@ -166,7 +160,7 @@ body {
 }
 
 .modal-message {
-    background-color: #a3a3a3; /* Warna abu-abu sesuai gambar */
+    background-color: #a3a3a3;
     color: white;
     padding: 20px;
     border-radius: 25px;
@@ -174,7 +168,6 @@ body {
     line-height: 1.6;
 }
 
-/* Tombol di dalam Modal */
 .modal-actions {
     display: flex;
     justify-content: center;

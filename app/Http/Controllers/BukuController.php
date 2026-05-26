@@ -37,7 +37,7 @@ class BukuController extends Controller
             'stok_tersedia' => $request->stok,
             'cover' => $coverPath,
             'deskripsi' => $request->deskripsi,
-            'status' => 'pending', // WAJIB
+            'status' => 'pending',
         ]);
 
         // simpan relasi kategori
@@ -87,4 +87,38 @@ class BukuController extends Controller
 
     }
 
+        public function updateBuku(Request $request, $id)
+    {
+        $buku = Buku::findOrFail($id);
+
+        $buku->judul = $request->judul;
+        $buku->penulis = $request->penulis;
+        $buku->penerbit = $request->penerbit;
+        $buku->tahun = $request->tahun;
+        $buku->stok_awal = $request->stok;
+        $buku->stok_tersedia = $request->stok;
+        $buku->deskripsi = $request->deskripsi;
+
+        if($request->hasFile('cover')){
+
+            $cover = $request->file('cover')->store('cover', 'public');
+
+            $buku->cover = $cover;
+        }
+
+        $buku->save();
+
+        $buku->kategori()->sync([$request->kategori]);
+
+        return back()->with('success', 'Buku berhasil diupdate');
+    }
+
+        public function hapusBuku($id)
+    {
+        $buku = Buku::findOrFail($id);
+
+        $buku->delete();
+
+        return back()->with('success', 'Buku berhasil dihapus');
+    }
 }

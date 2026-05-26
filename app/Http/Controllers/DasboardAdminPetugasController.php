@@ -59,9 +59,7 @@ class DasboardAdminPetugasController extends Controller
 
         $totalPeminjaman = Peminjaman::where('status', 'dipinjam')->count();
 
-        // =========================
         // BUKU REKOMENDASI
-        // =========================
         $rekomendasi = Buku::withAvg('ulasan', 'rating')
             ->withCount('ulasan')
             ->where('status', 'disetujui')
@@ -69,9 +67,7 @@ class DasboardAdminPetugasController extends Controller
             ->take(4)
             ->get();
 
-        // =========================
         // BUKU POPULER
-        // =========================
         $populer = Buku::withCount('peminjaman')
             ->where('status', 'disetujui')
             ->orderByDesc('peminjaman_count')

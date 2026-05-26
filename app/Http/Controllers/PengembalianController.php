@@ -85,7 +85,6 @@ class PengembalianController extends Controller
         $pengembalian = Pengembalian::with('peminjaman.buku')
             ->findOrFail($id);
 
-        // CEGAH DOUBLE PROSES
         if ($pengembalian->status != 'pending') {
 
             return redirect()->back();
@@ -103,9 +102,7 @@ class PengembalianController extends Controller
 
         $telatHari = 0;
 
-        // =========================
         // CEK KETERLAMBATAN
-        // =========================
 
         if ($tanggalKembali->gt($deadline)) {
 
@@ -116,18 +113,14 @@ class PengembalianController extends Controller
 
             $status = 'terlambat';
 
-            // =========================
             // CARI USER BERDASARKAN EMAIL
-            // =========================
 
             $user = User::where(
                 'email',
                 $pengembalian->email_peminjam
             )->first();
 
-            // =========================
             // TAMBAH JUMLAH TELAT
-            // =========================
 
             if ($user) {
 
@@ -147,9 +140,7 @@ class PengembalianController extends Controller
             $status = 'tepat';
         }
 
-        // =========================
         // CEK KONDISI BUKU
-        // =========================
 
         if ($request->kondisi == 'Rusak Ringan') {
 
@@ -161,9 +152,7 @@ class PengembalianController extends Controller
             $denda += 50000;
         }
 
-        // =========================
         // UPDATE PENGEMBALIAN
-        // =========================
 
         $pengembalian->update([
 
@@ -186,9 +175,7 @@ class PengembalianController extends Controller
                 false,
         ]);
 
-        // =========================
         // UPDATE STATUS PEMINJAMAN
-        // =========================
 
         $pengembalian->peminjaman->update([
 
@@ -197,9 +184,7 @@ class PengembalianController extends Controller
             'is_read' => false,
         ]);
 
-        // =========================
         // TAMBAH STOK BUKU
-        // =========================
 
         $buku = $pengembalian->peminjaman->buku;
 

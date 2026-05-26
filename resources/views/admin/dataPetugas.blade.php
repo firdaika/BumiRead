@@ -67,7 +67,7 @@
     <td>{{ $p->nama }}</td>
     <td>{{ $p->email }}</td>
 
-    {{-- Password (disamarkan) --}}
+   // Password (disamarkan) 
     <td class="password-cell">********</td>
 
     <td>
@@ -165,17 +165,15 @@
         const openBtn = document.getElementById('openModal');
         const closeBtn = document.getElementById('closeModal');
 
-        // Munculkan modal
         openBtn.onclick = function() {
             modal.style.display = "flex";
         }
 
-        // Tutup modal saat klik tombol Batal
         closeBtn.onclick = function() {
             modal.style.display = "none";
         }
 
-        // Tutup modal saat klik di luar area putih (di overlay hitam)
+
         window.onclick = function(event) {
             if (event.target == modal) {
                 modal.style.display = "none";
@@ -186,7 +184,7 @@
 const logoutModal = document.getElementById('logoutModal');
 const cancelLogout = document.getElementById('cancelLogout');
 
-/* Buka popup */
+
 logoutBtn.addEventListener('click', function(e){
 
     e.preventDefault();
@@ -195,7 +193,7 @@ logoutBtn.addEventListener('click', function(e){
 
 });
 
-/* Tutup popup */
+
 cancelLogout.addEventListener('click', function(){
 
     logoutModal.classList.add('hidden');

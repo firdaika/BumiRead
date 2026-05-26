@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+    background-color: #e9ecef;
 }
 
 .container {
@@ -14,7 +14,6 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar Styling */
 .sidebar {
     width: 205px;
     background-color: #0d1b3e;
@@ -70,11 +69,10 @@ body {
 }
 
 .sidebar nav ul li.active {
-    background-color: #5d9cec; /* Biru terang untuk aktif */
+    background-color: #5d9cec;
     margin-top: -5px;
 }
 
-/* Main Content Styling */
 .main-content {
     flex: 1;
 }
@@ -98,7 +96,6 @@ header h1 {
     font-weight: bold;
 }
 
-/* Table Controls */
 .content-body {
     padding: 30px;
 }
@@ -141,7 +138,6 @@ header h1 {
     color: #888;
 }
 
-/* Table Styling */
 .table-container {
     background-color: white;
     border-radius: 8px;
@@ -191,14 +187,14 @@ th {
 }
 
 .modal {
-    display: none; /* WAJIB ADA: Agar modal sembunyi dulu */
+    display: none;
     position: fixed;
-    z-index: 9999; /* Pastikan angka paling tinggi agar di depan */
+    z-index: 9999;
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
-    overflow: auto; /* Biar bisa scroll kalau form kepanjangan */
+    overflow: auto;
     background-color: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(5px);
 }
@@ -224,10 +220,9 @@ th {
     font-size: 24px;
 }
 
-/* Penyesuaian spesifik agar sesuai gambar Desktop - 78.png */
 .form-group {
     margin-bottom: 12px;
-    text-align: left; /* Biar label ke kiri */
+    text-align: left;
 }
 
 .form-group label {
@@ -251,10 +246,9 @@ th {
     border-color: #4A90E2;
 }
 
-/* Tombol Tambah Hijau */
 .btn-submit {
     width: 100%;
-    background-color: #28A745; /* Warna hijau sesuai gambar */
+    background-color: #28A745; 
     color: white;
     padding: 12px;
     border: none;

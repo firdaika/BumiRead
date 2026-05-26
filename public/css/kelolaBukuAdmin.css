@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+    background-color: #e9ecef;
 }
 
 .container {
@@ -14,7 +14,6 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar Styling */
 .sidebar {
     width: 205px;
     background-color: #0d1b3e;
@@ -70,11 +69,10 @@ body {
 }
 
 .sidebar nav ul li.active {
-    background-color: #5d9cec; /* Biru terang untuk aktif */
+    background-color: #5d9cec;
     margin-top: -5px;
 }
 
-/* Main Content Styling */
 .main-content {
     flex: 1;
 }
@@ -98,7 +96,6 @@ header h1 {
     font-weight: bold;
 }
 
-/* Table Controls */
 .content-body {
     padding: 30px;
 }
@@ -120,14 +117,12 @@ header h1 {
     cursor: pointer;
 }
 
-/* Perbaikan agar tombol berjejer rapat */
 .left-actions {
     display: flex;
-    gap: 15px; /* Atur jarak antar tombol di sini (15px sudah cukup rapat) */
+    gap: 15px;
     align-items: center;
 }
 
-/* Pastikan styling tombol kategori sudah benar */
 .btn-category {
     background-color: #5d9cec;
     color: white;
@@ -144,7 +139,6 @@ header h1 {
     background-color: #4a90e2;
 }
 
-/* Tetap pertahankan ini agar search box tetap di kanan */
 .table-controls {
     display: flex;
     justify-content: space-between;
@@ -173,7 +167,6 @@ header h1 {
     color: #888;
 }
 
-/* Table Styling */
 .table-container {
     background-color: white;
     border-radius: 8px;
@@ -227,17 +220,16 @@ th {
     margin: 0 5px;
 }
 
-/* Bungkus aksi agar berjejer ke samping */
 td:last-child {
     display: flex;
-    gap: 5px; /* Jarak antar tombol */
+    gap: 5px;
     justify-content: flex-start;
 }
 
 .btn-edit, .btn-delete {
     background-color: #e0e0e0;
     border: none;
-    padding: 8px; /* Diperlebar sedikit agar nyaman diklik */
+    padding: 8px;
     border-radius: 4px;
     cursor: pointer;
     display: flex;
@@ -253,12 +245,12 @@ td:last-child {
 
 .modal-content {
     background-color: #fff;
-    margin: 20px auto; /* Ubah dari 5% ke 20px agar jarak atas-bawah konsisten */
+    margin: 20px auto;
     padding: 30px;
     border-radius: 12px;
     width: 400px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    position: relative; /* Menjaga konteks posisi */
+    position: relative;
 }
 
 .modal-header {
@@ -273,7 +265,6 @@ td:last-child {
     font-size: 24px;
 }
 
-/* --- Tambahan Styling Modal & Form --- */
 
 .form-group {
     margin-bottom: 15px;
@@ -295,7 +286,6 @@ td:last-child {
     outline: none;
 }
 
-/* Tombol di dalam Modal Buku */
 .btn-submit {
     width: 100%;
     background-color: #2E9F22;
@@ -318,7 +308,6 @@ td:last-child {
     font-size: 14px;
 }
 
-/* Modal Kategori (Versi Desktop-118) */
 .modal-content-small {
     background-color: #fff;
     margin: 12% auto;
@@ -331,7 +320,7 @@ td:last-child {
 
 .btn-submit-dark {
     width: 100%;
-    background-color: #0d1b3e; /* Warna Navy Sidebar */
+    background-color: #0d1b3e;
     color: white;
     padding: 14px;
     border: none;
@@ -352,7 +341,6 @@ td:last-child {
     font-size: 14px;
 }
 
-/* Memastikan overlay modal bekerja */
 .modal {
     display: none;
     position: fixed;
@@ -363,9 +351,8 @@ td:last-child {
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(4px);
-    /* TAMBAHKAN INI */
     overflow-y: auto;
-    padding: 20px 0; /* Memberi ruang di atas dan bawah saat di-scroll */
+    padding: 20px 0;
 }
 .logout-modal{
     position: fixed;

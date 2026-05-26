@@ -16,9 +16,7 @@ class DasboardController extends Controller
         $kolom1 = $data->take(ceil($data->count()/2));
         $kolom2 = $data->slice(ceil($data->count()/2));
 
-        // =========================
         // BUKU REKOMENDASI
-        // =========================
         $rekomendasi = Buku::withAvg('ulasan', 'rating')
             ->withCount('ulasan')
             ->where('status', 'disetujui')
@@ -26,9 +24,7 @@ class DasboardController extends Controller
             ->take(4)
             ->get();
 
-        // =========================
         // BUKU POPULER
-        // =========================
         $populer = Buku::withCount('peminjaman')
             ->where('status', 'disetujui')
             ->orderByDesc('peminjaman_count')

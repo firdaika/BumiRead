@@ -158,7 +158,6 @@ wishlistForm.addEventListener('submit', function(e){
 
     @guest
 
-        // kalau belum login
         window.location.href = "{{ route('login') }}";
         return;
 

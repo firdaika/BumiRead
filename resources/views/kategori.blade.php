@@ -158,20 +158,20 @@
 
     <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // 1. Elemen Modal Login
+    //  Elemen Modal Login
     const btnMasuk = document.getElementById('btnMasuk');
     const btnClose = document.getElementById('btnClose');
     const modalOverlay = document.getElementById('modalOverlay');
 
-    // 2. Elemen Profile Card
+    //  Elemen Profile Card
     const profileTrigger = document.getElementById('profileTrigger');
     const profileCard = document.getElementById('profileCard');
 
-    // 3. Elemen Dropdown Kategori
+    //  Elemen Dropdown Kategori
     const categoryToggle = document.querySelector('.dropdown-toggle');
     const categoryMenu = document.querySelector('#dropdownMenu');
 
-    // --- LOGIKA MODAL LOGIN ---
+    //  LOGIKA MODAL LOGIN
     if (btnMasuk && modalOverlay) {
         btnMasuk.addEventListener('click', function(e) {
             e.preventDefault();
@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // --- LOGIKA PROFILE CARD ---
+    //  LOGIKA PROFILE CARD
     if (profileTrigger && profileCard) {
         profileTrigger.addEventListener('click', function(e) {
             e.stopPropagation();
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // --- LOGIKA DROPDOWN KATEGORI ---
+    //  LOGIKA DROPDOWN KATEGORI
     if (categoryToggle && categoryMenu) {
         categoryToggle.addEventListener('click', function(e) {
             e.stopPropagation();
@@ -201,19 +201,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // --- LOGIKA KLIK DI LUAR (Untuk menutup semuanya) ---
+    //  LOGIKA KLIK DI LUAR (Untuk menutup semuanya)
     window.addEventListener('click', function(e) {
-        // Tutup Modal jika klik di area gelap (overlay)
         if (e.target === modalOverlay) {
             modalOverlay.classList.add('hidden');
         }
 
-        // Tutup Profile Card jika klik di luar
         if (profileCard && !profileCard.contains(e.target) && !profileTrigger.contains(e.target)) {
             profileCard.classList.add('hidden');
         }
 
-        // Tutup Dropdown Kategori jika klik di luar
         if (categoryMenu && !categoryMenu.contains(e.target) && !categoryToggle.contains(e.target)) {
             categoryMenu.classList.remove('show');
         }

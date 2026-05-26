@@ -9,14 +9,14 @@ use Illuminate\Support\Facades\Hash;
 
 class AdminPetugasController extends Controller
 {
-    // Tampilkan halaman data petugas
+    // halaman data petugas
     public function index()
     {
         $petugas = DataPetugas::latest()->get();
         return view('admin.dataPetugas', compact('petugas'));
     }
 
-    // Simpan petugas baru
+    // Simpan petugas
     public function store(Request $request)
     {
         $request->validate([
@@ -30,7 +30,7 @@ class AdminPetugasController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'status' => 'aktif',
-            'foto' => null // pakai default nanti di blade
+            'foto' => null 
         ]);
 
         return back()->with('success', 'Petugas berhasil ditambahkan');

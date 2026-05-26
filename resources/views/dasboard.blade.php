@@ -342,10 +342,9 @@
     const btnClose = document.getElementById('btnClose');
     const modalOverlay = document.getElementById('modalOverlay');
 
-    // Pastikan tombolnya ada dulu supaya tidak error di console
     if (btnMasuk) {
         btnMasuk.addEventListener('click', function(e) {
-            e.preventDefault(); // Mencegah aksi default jika ada
+            e.preventDefault();
             modalOverlay.classList.remove('hidden');
         });
     }
@@ -368,13 +367,11 @@ const profileTrigger = document.getElementById('profileTrigger');
 
     if (profileTrigger) {
         profileTrigger.addEventListener('click', function(e) {
-            // e.preventDefault(); // Gunakan ini jika profileTrigger berupa tag <a>
             e.stopPropagation();
             profileCard.classList.toggle('hidden');
         });
     }
 
-    // Klik di luar kartu akan menutup kartu
     window.addEventListener('click', function(e) {
         if (profileCard && !profileCard.contains(e.target) && !profileTrigger.contains(e.target)) {
             profileCard.classList.add('hidden');

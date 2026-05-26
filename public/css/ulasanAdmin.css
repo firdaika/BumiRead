@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+    background-color: #e9ecef;
 }
 
 .container {
@@ -14,7 +14,6 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar Styling */
 .sidebar {
     width: 205px;
     background-color: #0d1b3e;
@@ -70,11 +69,10 @@ body {
 }
 
 .sidebar nav ul li.active {
-    background-color: #5d9cec; /* Biru terang untuk aktif */
+    background-color: #5d9cec;
     margin-top: -5px;
 }
 
-/* Main Content Styling */
 .main-content {
     flex: 1;
 }
@@ -98,14 +96,12 @@ header h1 {
     font-weight: bold;
 }
 
-/* Table Controls */
 .content-body {
     padding: 30px;
 }
 
 .table-controls {
     display: flex;
-    /* justify-content: flex-end akan mendorong semua isi di dalamnya ke kanan */
     justify-content: flex-start;
     gap: 20px;
     align-items: center;
@@ -121,24 +117,22 @@ header h1 {
     width: 100%;
     padding: 10px 15px 10px 40px;
     border-radius: 20px;
-    border: 1px solid #7a7a7a; /* Menyesuaikan agar garis lebih terlihat seperti di gambar */
+    border: 1px solid #7a7a7a;
     outline: none;
 }
 
-/* Styling Container Bintang agar sejajar */
 .rating-example {
     display: flex;
-    gap: 10px; /* Jarak antar tombol */
+    gap: 10px;
     align-items: center;
 }
 
-/* Styling Button Emoji */
 .btn-star {
-    background-color: white; /* Warna dasar tombol */
-    border: 1px solid #ddd;  /* Garis pinggir tipis */
+    background-color: white;
+    border: 1px solid #ddd;
     padding: 5px 12px;
-    border-radius: 8px;      /* Membuat sudut tombol melengkung */
-    cursor: pointer;         /* Mengubah kursor saat diarahkan ke tombol */
+    border-radius: 8px;
+    cursor: pointer;
     font-size: 14px;
     transition: all 0.3s ease;
     display: flex;
@@ -146,15 +140,13 @@ header h1 {
     justify-content: center;
 }
 
-/* Efek saat mouse mendekat (Hover) */
 .btn-star:hover {
-    background-color: #f0f7ff; /* Warna biru sangat muda */
-    border-color: #4a90e2;     /* Warna border berubah jadi biru */
-    transform: translateY(-2px); /* Tombol sedikit naik */
+    background-color: #f0f7ff;
+    border-color: #4a90e2;
+    transform: translateY(-2px);
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-/* Efek saat tombol diklik (Active) */
 .btn-star:active {
     transform: scale(0.95);
     background-color: #e2eefd;
@@ -166,7 +158,6 @@ h1 {
     font-weight: bold;
 }
 
-/* Penataan Label di atas Search & Filter */
 .controls-wrapper {
     display: flex;
     gap: 40px;
@@ -185,7 +176,6 @@ h1 {
     font-size: 14px;
 }
 
-/* Card Info Buku */
 .book-info-card {
     background: white;
     width: 450px;
@@ -240,7 +230,6 @@ h1 {
     font-size: 14px;
 }
 
-/* Container List Ulasan */
 .reviews-container {
     background: white;
     border-radius: 12px;
@@ -311,7 +300,6 @@ h1 {
     padding: 10px;
 }
 
-/* Tambahan status aktif untuk tombol filter */
 .btn-star.active {
     border-color: #4a90e2;
     color: #4a90e2;

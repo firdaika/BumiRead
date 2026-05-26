@@ -484,7 +484,6 @@
 const logoutModal = document.getElementById('logoutModal');
 const cancelLogout = document.getElementById('cancelLogout');
 
-/* Buka popup */
 logoutBtn.addEventListener('click', function(e){
 
     e.preventDefault();
@@ -493,7 +492,6 @@ logoutBtn.addEventListener('click', function(e){
 
 });
 
-/* Tutup popup */
 cancelLogout.addEventListener('click', function(){
 
     logoutModal.classList.add('hidden');

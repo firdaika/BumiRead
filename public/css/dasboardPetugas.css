@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+    background-color: #e9ecef;
 }
 
 .container {
@@ -14,7 +14,6 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar Styling */
 .sidebar {
     width: 200px;
     background-color: #0d1b3e;
@@ -70,11 +69,11 @@ body {
 }
 
 .sidebar nav ul li.active {
-    background-color: #5d9cec; /* Biru terang untuk aktif */
+    background-color: #5d9cec;
     margin-top: -10px;
 }
 
-/* Main Content Styling */
+
 .main-content {
     flex: 1;
 }
@@ -100,7 +99,7 @@ header h1 {
 
 .profile-card {
     position: absolute;
-    top: 55px; /* Sesuaikan jarak dari header */
+    top: 55px;
     right: 0;
     width: 300px;
     background-color: #cce3ff;
@@ -110,14 +109,14 @@ header h1 {
     z-index: 1000;
 }
 
-/* Kartu Dalam (Biru Tua Gradasi) */
+
 .profile-header {
     background: linear-gradient(180deg, #4a90e2 0%, #2c5da0 100%);
     border-radius: 10px;
     padding: 15px;
     display: flex;
     flex-direction: column;
-    align-items: center; /* Pusatkan tombol profil nanti */
+    align-items: center;
 }
 
 .profile-info-top {
@@ -137,16 +136,13 @@ header h1 {
     border: 2px solid white;
 }
 
-/* --- PERBAIKAN PROFILE SECTION --- */
 
-/* Pastikan pembungkusnya relative agar posisi card berpatokan di sini */
 .user-profile {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-/* Ukuran avatar kecil di header */
 .profile-avatar {
     width: 40px;
     height: 40px;
@@ -156,9 +152,9 @@ header h1 {
 
 .profile-card {
     position: absolute;
-    top: 50px; /* Jarak pas di bawah avatar */
+    top: 50px;
     right: 0;
-    width: 260px; /* Diperkecil sedikit agar lebih pas */
+    width: 260px;
     background-color: #cce3ff;
     border-radius: 12px;
     padding: 12px;
@@ -166,7 +162,7 @@ header h1 {
     z-index: 1000;
 }
 
-/* Kartu Dalam (Biru Tua Gradasi) */
+
 .profile-header {
     background: linear-gradient(180deg, #4a90e2 0%, #2c5da0 100%);
     border-radius: 10px;
@@ -178,7 +174,7 @@ header h1 {
 .profile-info-top {
     display: flex;
     flex-direction: row;
-    align-items: center; /* Diubah ke center agar sejajar tengah dengan avatar */
+    align-items: center;
     gap: 15px;
     width: 100%;
 }
@@ -208,10 +204,10 @@ header h1 {
     color: rgba(255, 255, 255, 0.8);
     margin: 2px 0 0 0;
     font-size: 11px;
-    text-decoration: none; /* Menghilangkan garis bawah agar lebih bersih */
+    text-decoration: none;
 }
 
-/* --- KODE DI BAWAH INI BISA DIHAPUS/DIBIARKAN (Karena tombolnya sudah tidak ada di HTML) --- */
+
 .btn-view-profile,
 .profile-footer,
 .btn-logout-small,
@@ -234,21 +230,19 @@ header h1 {
     font-weight: 500;
 }
 
-/* Stats Cards */
+
 .stats-grid {
     display: grid;
-    /* Ubah dari 1fr menjadi ukuran tetap (misal: 200px) agar tidak terlalu lebar */
     grid-template-columns: repeat(4, minmax(100px, 215px));
-    gap: 45px; /* Perkecil jarak antar card */
-    padding: 20px 40px; /* Perkecil padding atas-bawah */
-    justify-content: start; /* Card akan berjejer ke kiri, tidak dipaksa memenuhi layar */
+    gap: 45px;
+    padding: 20px 40px;
+    justify-content: start;
 }
 
 .card {
-    padding: 15px; /* Perkecil padding dalam card */
-    border-radius: 12px; /* Sesuaikan radius agar proporsional */
+    padding: 15px;
+    border-radius: 12px;
     color: white;
-    /* Hapus atau perkecil min-height */
     min-height: 120px;
     display: flex;
     flex-direction: column;
@@ -257,19 +251,19 @@ header h1 {
 }
 
 .card p {
-    font-size: 14px; /* Kecilkan sedikit dari 16px */
+    font-size: 14px; 
     font-weight: 600;
 }
 
 .card h3 {
-    font-size: 32px; /* Kecilkan drastis dari 56px agar card lebih pendek */
+    font-size: 32px;
     font-weight: 800;
     text-align: center;
     margin: 5px 0;
 }
 
 .card span {
-    font-size: 12px; /* Kecilkan sedikit dari 14px */
+    font-size: 12px;
     align-self: flex-start;
 }
 
@@ -278,7 +272,7 @@ header h1 {
 .card-light-blue { background-color: #add3ff; color: #1a2a4d; }
 .card-medium-blue { background-color: #a5c7f3; color: #1a2a4d; }
 
-/* Lists Tables */
+
 .lists-container {
     padding: 0 20px 20px;
     display: flex;
@@ -319,10 +313,10 @@ header h1 {
     text-align: center;
 }
 
-/* Warna nomor urut */
-.rank-1 { color: #f1c40f; } /* Gold */
-.rank-2 { color: #95a5a6; } /* Silver */
-.rank-3 { color: #d35400; } /* Bronze */
+
+.rank-1 { color: #f1c40f; }
+.rank-2 { color: #95a5a6; }
+.rank-3 { color: #d35400; }
 .rank-4 { color: #333; }
 
 .book-info h4 { font-size: 13px; color: #000; font-weight: bold; }

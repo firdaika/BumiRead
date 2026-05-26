@@ -22,7 +22,6 @@ class PeminjamanController extends Controller
         // AMBIL DATA BUKU
         $buku = Buku::findOrFail($request->buku_id);
 
-        // CEK APAKAH USER MASIH MEMINJAM BUKU YANG SAMA
         $cekPeminjaman = Peminjaman::where('email_peminjam', auth()->user()->email)
 
             ->where('buku_id', $request->buku_id)
@@ -210,12 +209,11 @@ class PeminjamanController extends Controller
             )
             ->get();
 
-        // GABUNGKAN
         $notifikasi = $peminjaman
             ->concat($pengembalian)
             ->sortByDesc('updated_at');
 
-        // SET SUDAH DIBACA
+
         Peminjaman::where(
             'email_peminjam',
             auth()->user()->email

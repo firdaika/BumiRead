@@ -20,7 +20,6 @@ class WishlistController extends Controller
 
     public function toggle($id)
     {
-        // cek apakah user login
         if (!Auth::check()) {
             return redirect()->route('login');
         }

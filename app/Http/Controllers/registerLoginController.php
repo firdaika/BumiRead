@@ -61,8 +61,6 @@ public function store(Request $request)
         ]);
     }
 
-    // ✅ LOLOS
-    // simpan user
 }
 
  public function showRegister()
@@ -93,7 +91,6 @@ public function register(Request $request)
         ]);
     }
 
-    // HIT API
     $response = Http::get("https://nominatim.openstreetmap.org/reverse", [
         'lat' => $request->lat,
         'lon' => $request->lng,
@@ -106,7 +103,6 @@ public function register(Request $request)
     $city = strtolower($addr['city'] ?? $addr['town'] ?? $addr['village'] ?? '');
     $county = strtolower($addr['county'] ?? '');
 
-    // 🔥 FIX FLEXIBLE
     $isBogor = str_contains($city, 'bogor') || str_contains($county, 'bogor');
 
     if (!$isBogor) {
@@ -146,13 +142,13 @@ public function showLogin()
 
 public function login(Request $request)
 {
-    // 1. VALIDASI INPUT
+    //  VALIDASI INPUT
     $request->validate([
         'email' => 'required|email',
         'password' => 'required',
     ]);
 
-    // 2. CEK LOGIN
+    // CEK LOGIN
     $credentials = $request->only('email', 'password');
 
     if (Auth::attempt($credentials)) {
@@ -177,7 +173,7 @@ public function login(Request $request)
         ->with('success', 'Berhasil login!');
     }
 
-    // 3. GAGAL LOGIN
+    // GAGAL LOGIN
     return back()->withErrors([
         'email' => 'Email atau password salah'
     ])->withInput();

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Session;
 
 class LoginPetugasController extends Controller
 {
-     // Tampilkan halaman login petugas
+     // halaman login petugas
     public function showLogin()
     {
         return view('petugas.loginPetugas');
@@ -44,7 +44,6 @@ class LoginPetugasController extends Controller
         ]);
     }
 
-    // HAPUS SESSION PETUGAS LAMA SAJA
     Session::forget([
         'petugas_login',
         'petugas_id',

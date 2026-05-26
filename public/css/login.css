@@ -23,10 +23,9 @@ body {
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
 
-/* Bagian Kiri */
 .left-section {
     flex: 1;
-    background-image: url('../asset/masukdaftar.jpeg'); /* Gambar perpustakaan */
+    background-image: url('../asset/masukdaftar.jpeg');
     background-size: cover;
     border-radius: 30px;
     background-position: center;
@@ -34,7 +33,7 @@ body {
 }
 
 .overlay {
-    background: rgba(179, 217, 255, 0.50); /* Overlay biru transparan */
+    background: rgba(179, 217, 255, 0.50);
     height: 100%;
     width: 100%;
     padding: 40px;
@@ -60,8 +59,8 @@ body {
     background: white;
     color: #467dc4;
     padding: 10px 10px;
-    border-radius: 25px 0 0 25px; /* Sisi kanan lurus sesuai gambar */
-    margin-right: -40px; /* Menempel ke pinggir */
+    border-radius: 25px 0 0 25px;
+    margin-right: -40px;
 }
 
 .link-daftar {
@@ -89,7 +88,6 @@ body {
     padding-bottom: 190px;
 }
 
-/* Bagian Kanan */
 .right-section {
     flex: 1;
     display: flex;
@@ -146,7 +144,6 @@ body {
     background-color: #467dc4;
 }
 
-/* Responsif untuk layar kecil */
 @media (max-width: 768px) {
     .container {
         flex-direction: column;

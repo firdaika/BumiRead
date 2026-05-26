@@ -41,7 +41,7 @@
             <section class="content-body"> <!-- PERBAIKAN: Tambahkan pembuka section -->
                 <div class="table-controls">
                     <div class="search-box">
-                        <input class="fa fa-search" type="text" placeholder="Cari Peminjaman">
+                        <input type="text" placeholder="Cari Peminjaman">
                     </div>
                 </div>
 
@@ -199,7 +199,6 @@
 const logoutModal = document.getElementById('logoutModal');
 const cancelLogout = document.getElementById('cancelLogout');
 
-/* Buka popup */
 logoutBtn.addEventListener('click', function(e){
 
     e.preventDefault();
@@ -208,7 +207,6 @@ logoutBtn.addEventListener('click', function(e){
 
 });
 
-/* Tutup popup */
 cancelLogout.addEventListener('click', function(){
 
     logoutModal.classList.add('hidden');

@@ -47,7 +47,6 @@
                     </div>
 
                     <div class="search-box">
-                        <i class="fa fa-search"></i>
                         <input type="text" placeholder="Cari Buku">
                     </div>
                 </div>
@@ -126,8 +125,31 @@
 
                                 <td>
                                     @if($b->status == 'disetujui')
-                                        <button class="btn-edit">✏️</button>
-                                        <button class="btn-delete">🗑️</button>
+                                        <button
+                                            class="btn-edit"
+                                            data-id="{{ $b->id }}"
+                                            data-judul="{{ $b->judul }}"
+                                            data-penulis="{{ $b->penulis }}"
+                                            data-penerbit="{{ $b->penerbit }}"
+                                            data-tahun="{{ $b->tahun }}"
+                                            data-stok="{{ $b->stok_awal }}"
+                                            data-deskripsi="{{ $b->deskripsi }}"
+                                            data-kategori="{{ $b->kategori->first()->id ?? '' }}"
+                                        >
+                                            ✏️
+                                        </button>
+                                        <form action="{{ route('hapusBuku', $b->id) }}" method="POST" style="display:inline;">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button
+                                            type="submit"
+                                            class="btn-delete"
+                                            onclick="return confirm('Yakin ingin hapus buku ini?')"
+                                        >
+                                            🗑️
+                                        </button>
+                                    </form>
                                     @elseif($b->status == 'ditolak')
                                         <button class="btn-delete">🗑️</button>
                                     @else
@@ -147,34 +169,34 @@
     <div id="modalBuku" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Tambah Buku</h2>
+                <h2 id="modalTitle">Tambah Buku</h2>
             </div>
-            <form action="{{ route('tambahBuku') }}" method="POST" enctype="multipart/form-data">
+            <form id="formBuku" action="{{ route('tambahBuku') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="form-group">
                     <label>Judul Buku</label>
-                    <input type="text" name="judul" required>
+                    <input type="text" name="judul" id="judul" required>
                 </div>
 
                 <div class="form-group">
                     <label>Penulis</label>
-                    <input type="text" name="penulis" required>
+                    <input type="text" name="penulis" id="penulis" required>
                 </div>
 
                 <div class="form-group">
                     <label>Penerbit</label>
-                    <input type="text" name="penerbit" required>
+                    <input type="text" name="penerbit" id="penerbit" required>
                 </div>
 
                 <div class="form-group">
                     <label>Tahun</label>
-                    <input type="number" name="tahun" required>
+                    <input type="number" name="tahun" id="tahun" required>
                 </div>
 
                 <div class="form-group">
                     <label>Kategori</label>
-                   <select name="kategori" required>
+                   <select name="kategori" id="kategori" required>
                         <option value="">-- Pilih Kategori --</option>
                            @foreach($kategori as $k)
                                 <option value="{{ $k->id }}">{{ $k->kategori }}</option>
@@ -184,20 +206,20 @@
 
                 <div class="form-group">
                     <label>Stok</label>
-                    <input type="number" name="stok" required>
+                    <input type="number" name="stok" id="stok" required>
                 </div>
 
                 <div class="form-group">
                     <label>Cover</label>
-                    <input type="file" name="cover">
+                    <input type="file" name="cover" id="cover">
                 </div>
 
                  <div class="form-group">
                    <label>Deskripsi</label>
-                   <textarea name="deskripsi"></textarea>
+                   <textarea name="deskripsi" id="deskripsi"></textarea>
                  </div>
 
-                <button type="submit" class="btn-submit">Tambah</button>
+                <button type="submit" class="btn-submit" id="submitBtn">Tambah</button>
                 <button type="button" class="btn-cancel" id="closeModal">Batal</button>
             </form>
         </div>
@@ -207,21 +229,49 @@
 
 <!-- MODAL TAMBAH KATEGORI -->
 <div id="modalKategori" class="modal">
+
     <div class="modal-content-small">
+
         <div class="modal-header">
             <h2>Tambah Kategori</h2>
         </div>
+
         <form action="{{ route('tambahKategori') }}" method="POST">
+
             @csrf
+
             <div class="form-group">
                 <label>Nama Kategori</label>
-                <input type="text" name="nama_kategori" placeholder="Masukkan nama kategori" required>
+
+                <input
+                    type="text"
+                    name="nama_kategori"
+                    placeholder="Masukkan nama kategori"
+                    required
+                >
             </div>
-            <button type="submit" class="btn-submit-dark">Simpan</button>
-            <button type="button" class="btn-cancel-link" id="closeModalKategori">Batal</button>
+
+            <button
+                type="submit"
+                class="btn-submit-dark"
+                onclick="this.disabled=true; this.form.submit();"
+            >
+                Simpan
+            </button>
+
+            <button
+                type="button"
+                class="btn-cancel-link"
+                id="closeModalKategori"
+            >
+                Batal
+            </button>
+
         </form>
+
     </div>
-    </div>
+
+</div>
 
     <!-- POPUP LOGOUT -->
             <div id="logoutModal" class="logout-modal hidden">
@@ -254,10 +304,8 @@
                 </div>
 
             </div>
-    </div>
 
     <script>
-        // Logic untuk Modal Buku (yang sudah ada)
         const modalBuku = document.getElementById("modalBuku");
         const btnOpenBuku = document.getElementById("openModal");
         const btnCloseBuku = document.getElementById("closeModal");
@@ -265,15 +313,13 @@
         btnOpenBuku.onclick = () => modalBuku.style.display = "block";
         btnCloseBuku.onclick = () => modalBuku.style.display = "none";
 
-        // Logic untuk Modal Kategori
         const modalKategori = document.getElementById("modalKategori");
-        const btnOpenKategori = document.querySelector(".btn-category"); // Menargetkan tombol + Kategori
+        const btnOpenKategori = document.querySelector(".btn-category");
         const btnCloseKategori = document.getElementById("closeModalKategori");
 
         btnOpenKategori.onclick = () => modalKategori.style.display = "block";
         btnCloseKategori.onclick = () => modalKategori.style.display = "none";
 
-        // Tutup jika klik di luar modal
         window.onclick = function(event) {
             if (event.target == modalBuku) modalBuku.style.display = "none";
             if (event.target == modalKategori) modalKategori.style.display = "none";
@@ -283,7 +329,6 @@
 const logoutModal = document.getElementById('logoutModal');
 const cancelLogout = document.getElementById('cancelLogout');
 
-/* Buka popup */
 logoutBtn.addEventListener('click', function(e){
 
     e.preventDefault();
@@ -292,12 +337,65 @@ logoutBtn.addEventListener('click', function(e){
 
 });
 
-/* Tutup popup */
 cancelLogout.addEventListener('click', function(){
 
     logoutModal.classList.add('hidden');
 
 });
+
+
+
+    const formBuku = document.getElementById('formBuku');
+    const modalTitle = document.getElementById('modalTitle');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const inputJudul = document.getElementById('judul');
+    const inputPenulis = document.getElementById('penulis');
+    const inputPenerbit = document.getElementById('penerbit');
+    const inputTahun = document.getElementById('tahun');
+    const inputKategori = document.getElementById('kategori');
+    const inputStok = document.getElementById('stok');
+    const inputDeskripsi = document.getElementById('deskripsi');
+
+    // BUTTON TAMBAH
+    btnOpenBuku.onclick = () => {
+
+        modalBuku.style.display = "block";
+
+        modalTitle.innerText = "Tambah Buku";
+        submitBtn.innerText = "Tambah";
+
+        formBuku.action = "{{ route('tambahBuku') }}";
+
+        formBuku.reset();
+    };
+
+    // BUTTON EDIT
+    document.querySelectorAll('.btn-edit').forEach(button => {
+
+        button.addEventListener('click', function() {
+
+            modalBuku.style.display = "block";
+
+            modalTitle.innerText = "Edit Buku";
+            submitBtn.innerText = "Update";
+
+            const id = this.dataset.id;
+
+            formBuku.action = `/updateBuku/${id}`;
+
+            inputJudul.value = this.dataset.judul;
+            inputPenulis.value = this.dataset.penulis;
+            inputPenerbit.value = this.dataset.penerbit;
+            inputTahun.value = this.dataset.tahun;
+            inputKategori.value = this.dataset.kategori;
+            inputStok.value = this.dataset.stok;
+            inputDeskripsi.value = this.dataset.deskripsi;
+
+        });
+
+    });
+
     </script>
 
 

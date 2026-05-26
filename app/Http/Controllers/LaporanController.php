@@ -9,9 +9,7 @@ use App\Models\Pengembalian;
 
 class LaporanController extends Controller
 {
-    // =========================
     // ADMIN
-    // =========================
 
     public function admin(Request $request)
     {
@@ -19,9 +17,7 @@ class LaporanController extends Controller
 
         $data = collect();
 
-        // =========================
         // LAPORAN BUKU
-        // =========================
 
         if ($jenis == 'buku') {
 
@@ -49,9 +45,7 @@ class LaporanController extends Controller
         ->get();
         }
 
-        // =========================
         // LAPORAN PEMINJAMAN
-        // =========================
 
         elseif ($jenis == 'peminjaman') {
 
@@ -76,9 +70,7 @@ class LaporanController extends Controller
                 ->get();
         }
 
-        // =========================
         // LAPORAN PENGEMBALIAN
-        // =========================
 
         elseif ($jenis == 'pengembalian') {
 
@@ -108,10 +100,7 @@ class LaporanController extends Controller
         );
     }
 
-
-    // =========================
     // PETUGAS
-    // =========================
 
     public function petugas(Request $request)
     {
@@ -119,9 +108,7 @@ class LaporanController extends Controller
 
         $data = collect();
 
-        // =========================
         // LAPORAN BUKU
-        // =========================
 
         if ($jenis == 'buku') {
 
@@ -134,9 +121,7 @@ class LaporanController extends Controller
                 ->get();
         }
 
-        // =========================
         // LAPORAN PEMINJAMAN
-        // =========================
 
         elseif ($jenis == 'peminjaman') {
 
@@ -161,9 +146,7 @@ class LaporanController extends Controller
                 ->get();
         }
 
-        // =========================
         // LAPORAN PENGEMBALIAN
-        // =========================
 
         elseif ($jenis == 'pengembalian') {
 

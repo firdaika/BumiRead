@@ -63,17 +63,14 @@
     </div>
 
     <script>
-        // Fungsi untuk menampilkan modal
         function openModal() {
             document.getElementById("editModal").style.display = "flex";
         }
 
-        // Fungsi untuk menutup modal
         function closeModal() {
             document.getElementById("editModal").style.display = "none";
         }
 
-        // Menutup modal jika area di luar kotak putih diklik
         window.onclick = function(event) {
             let modal = document.getElementById("editModal");
             if (event.target == modal) {

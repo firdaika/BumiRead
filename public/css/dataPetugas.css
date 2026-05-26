@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: #e9ecef; /* Warna abu-abu muda sesuai gambar */
+    background-color: #e9ecef;
 }
 
 .container {
@@ -14,7 +14,6 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar Styling */
 .sidebar {
     width: 205px;
     background-color: #0d1b3e;
@@ -99,7 +98,6 @@ header h1 {
     font-weight: bold;
 }
 
-/* Table Controls */
 .content-body {
     padding: 30px;
 }
@@ -209,22 +207,20 @@ th {
     color: white;
 }
 
-/* Styling Overlay (Background Hitam Blur 50%) */
 .modal-overlay {
-    display: none; /* Sembunyi secara default */
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Hitam transparan 50% */
-    backdrop-filter: blur(5px); /* Efek blur pada background */
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
     z-index: 1000;
     justify-content: center;
     align-items: center;
 }
 
-/* Box Putih Modal */
 .modal-content {
     background-color: white;
     width: 450px;
@@ -242,7 +238,6 @@ th {
     padding-bottom: 15px;
 }
 
-/* Styling Form dalam Modal */
 .form-group {
     text-align: left;
     margin-bottom: 15px;
@@ -264,7 +259,6 @@ th {
     outline: none;
 }
 
-/* Tombol Tambah (Hijau) */
 .btn-submit {
     width: 100%;
     background-color: #28a745;
@@ -282,7 +276,6 @@ th {
     background-color: #218838;
 }
 
-/* Tombol Batal */
 .btn-cancel {
     background: none;
     border: none;
