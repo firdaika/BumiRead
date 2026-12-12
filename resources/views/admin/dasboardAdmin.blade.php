@@ -74,24 +74,24 @@
             <!-- Stats Cards -->
             <section class="stats-grid">
                 <div class="card card-blue">
-                    <p>Total Buku</p>
-                    <h3>{{ $totalBuku }}</h3>
-                    <span>Buku</span>
+                    <p class="card-title">Total Buku</p>
+                    <h3 class="card-h3">{{ $totalBuku }}</h3>
+                    <span class="card-span">Buku</span>
                 </div>
                 <div class="card card-dark">
-                    <p>Buku Tersedia</p>
-                    <h3>{{ $bukuTersedia }}</h3>
-                    <span>Buku</span>
+                    <p class="card-title">Buku Tersedia</p>
+                    <h3 class="card-h3">{{ $bukuTersedia }}</h3>
+                    <span class="card-span">Buku</span>
                 </div>
                 <div class="card card-light-blue">
-                    <p>Sedang Dipinjam</p>
-                    <h3>{{ $sedangDipinjam }}</h3>
-                    <span>Buku</span>
+                    <p class="card-title">Sedang Dipinjam</p>
+                    <h3 class="card-h3">{{ $sedangDipinjam }}</h3>
+                    <span class="card-span">Buku</span>
                 </div>
                 <div class="card card-medium-blue">
-                    <p>Total Peminjaman</p>
-                    <h3>{{ $totalPeminjaman }}</h3>
-                    <span>User</span>
+                    <p class="card-title">Total Peminjaman</p>
+                    <h3 class="card-h3">{{ $totalPeminjaman }}</h3>
+                    <span class="card-span">User</span>
                 </div>
             </section>
 

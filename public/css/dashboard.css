@@ -22,6 +22,8 @@ body {
     align-items: center;
     padding: 0px 10px;
     border-bottom: 1px solid #eee;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .logo {
@@ -32,19 +34,17 @@ body {
 }
 
 .bumi{
-    color: #4A90E2;
+    color: #008080;
 }
 
 .read {
-    color: #B3D9FF;
+    color: #008080;
 }
 
 .logo-icon {
-    width: 80px;
-      height: auto;
-      margin-right: 25px;
-      margin: -10px;
-      padding-top: 15px;
+    width: 50px;
+    height: auto;
+    margin-right: 5px;
 }
 
 .nav-center {
@@ -85,7 +85,7 @@ body {
 }
 
 .btn-primary {
-    background-color: #4A90E2;
+    background-color: #003B5C;
     color: white;
     border: none;
     padding: 8px 20px;
@@ -95,15 +95,15 @@ body {
 
 .btn-outline {
     background: none;
-    border: 1px solid #4A90E2;
-    color: #4A90E2;
+    border: 1px solid #008080;
+    color: #008080;
     padding: 8px 20px;
     border-radius: 5px;
     margin-right: 10px;
 }
 
 .dropdown {
-     color: #4A90E2;
+     color: #008080;
      position: relative;
 }
 
@@ -135,8 +135,12 @@ body {
 
 .column a {
     text-decoration: none;
-    color: #4A90E2;
+    color: #008080;
     font-size: 14px;
+}
+
+.column a:hover {
+   color: #00808091;
 }
 
 .hero-banner{
@@ -215,14 +219,14 @@ body {
     padding: 15px 40px;
     border-radius: 8px;
     border: none;
-    background-color: #C6E2FF;
-    color: #4A90E2;
+    background-color: #003B5C;
+    color: #FFFFFF;
     font-weight: bold;
     cursor: pointer;
 }
 
 .btn-large.active {
-    background-color: #4A90E2;
+    background-color: #008080;
     color: white;
     text-decoration: none;
 }
@@ -232,7 +236,7 @@ body {
 }
 
 .section-title {
-    color: #4A90E2;
+    color: #003B5C;
     margin-bottom: 20px;
     font-size: 1.2rem;
 }
@@ -255,6 +259,10 @@ body {
     padding: 15px;
     text-align: left;
     transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
 }
 
 .book-card:hover {
@@ -286,6 +294,7 @@ body {
     text-decoration: none;
     color: inherit;
     display: block;
+    display: flex;
 }
 
 .footer {
@@ -308,16 +317,15 @@ body {
     display: flex;
     align-items: center;
     font-weight: bold;
-    font-size: 24px;
-    margin-bottom: -55px;
+    font-size: 20px;
+    margin-bottom: 15px;
+     justify-content: space-between;
 }
 
 .footer-logo img {
-    width: 80px;
+    width: 75px;
       height: auto;
-      margin-right: 25px;
-      margin: -10px;
-      padding-top: 15px;
+      margin-right: 15px;
 }
 
 .footer-content-right {
@@ -403,27 +411,32 @@ body {
     gap: 10px;
     transition: 0.3s;
 }
-
+/*
 .admin {
     background-color: #4285f4;
     color: white;
     padding: 10px 10px;
     border-radius: 10px
-}
+} */
 
 .petugas {
-    background-color: #bbdefb;
-    color: #0d47a1;
+    background-color: #008080;
+    color: #FFFFFF;
      padding: 10px 10px;
-    border-radius: 10px
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 .peminjam {
     background-color: #e0e0e0;
-    color: #424242;
+    color: #003B5C;
      padding: 10px 10px;
-    border-radius: 10px
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
 }
+
 
 .btn:hover {
     filter: brightness(90%);
@@ -435,7 +448,7 @@ body {
     border: none;
     color: #888;
     cursor: pointer;
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .hidden {
@@ -496,22 +509,21 @@ body {
     top: 60px;
     right: 0;
     width: 320px;
-    background-color: #cce3ff;
-    border-radius: 12px;
+    background-color: #003B5C;
+    border-radius: 20px;
     padding: 15px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
     z-index: 1000;
 }
 
 
 .profile-header {
-    background: linear-gradient(180deg, #4a90e2 0%, #2c5da0 100%);
-    border-radius: 10px;
-    padding: 10px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 15px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .profile-info-top {
@@ -526,23 +538,19 @@ body {
 .user-detail {
     display: flex ;
     flex-direction: column ;
-    margin: 0 ;
-    margin-top: -3px ;
-
     text-align: left;
 }
 
 .user-detail h4 {
-    color: white;
-    margin-top: 15px ;
-    padding: 0 ;
-    font-size: 16px;
+    color: #003B5C;
+    margin: 0 ;
+    font-size: 15px;
     font-weight: bold;
     line-height: 1.2;
 }
 
 .user-detail p {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(0, 0, 0, 0.8);
     margin-top: 5px;
     padding: 0 ;
     font-size: 11px;
@@ -562,15 +570,16 @@ body {
 
    .btn-view-profile {
     display: block ;
-    background: white ;
-    color: #4a90e2 ;
+    background: #003B5C ;
+    color: #FFFFFF ;
     padding: 5px 15px ;
     border-radius: 25px ;
     text-decoration: none ;
-    font-size: 13px ;
+    font-size: 15px ;
     text-align: left ;
     margin-top: 5px ;
     align-self: center ;
+    font-weight: bold ;
 }
 
 

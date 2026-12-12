@@ -33,7 +33,7 @@ body {
 }
 
 .overlay {
-    background: rgba(179, 217, 255, 0.50);
+    background: #00808091;
     height: 100%;
     width: 100%;
     padding: 40px;
@@ -57,7 +57,7 @@ body {
 
 .btn-daftar-alt {
     background: white;
-    color: #467dc4;
+    color: #003B5C;
     padding: 10px 10px;
     border-radius: 25px 0 0 25px;
     margin-right: -40px;
@@ -79,6 +79,7 @@ body {
 .content-text h1 {
     font-size: 2.0rem;
     letter-spacing: 1px;
+    font-weight: bold;
 }
 
 .content-text p {
@@ -86,6 +87,7 @@ body {
     line-height: 1.4;
     opacity: 0.9;
     padding-bottom: 190px;
+    font-weight: 600px;
 }
 
 .right-section {
@@ -130,7 +132,7 @@ body {
     width: 180px;
     padding: 12px;
     margin-top: 20px;
-    background-color: #5897e2;
+    background-color: #003B5C;
     color: white;
     border: none;
     border-radius: 25px;
@@ -151,16 +153,13 @@ body {
   }
 
  .alamat-btn{
-    background-color: #C6E2FF;
+    background-color: #008080;
+    color: white;
     width: 150px;
     border-radius: 5px;
     border: none;
     padding: 5px;
  }
-
-.btn-primary:hover {
-    background-color: #467dc4;
-}
 
 @media (max-width: 768px) {
     .container {

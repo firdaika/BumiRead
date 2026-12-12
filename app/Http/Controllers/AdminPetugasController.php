@@ -36,6 +36,18 @@ class AdminPetugasController extends Controller
         return back()->with('success', 'Petugas berhasil ditambahkan');
     }
 
+    public function updateStatus(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'status' => 'required|string|in:aktif,nonaktif',
+        ]);
+
+        $petugas = DataPetugas::findOrFail($id);
+        $petugas->update(['status' => $validated['status']]);
+
+        return back()->with('success', 'Status petugas berhasil diperbarui');
+    }
+
     public function destroy($id)
 {
     $petugas = DataPetugas::findOrFail($id);

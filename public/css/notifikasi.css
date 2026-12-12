@@ -34,14 +34,13 @@ body {
     flex: 1;
 }
 
-.bumi { color: #4A90E2; }
-.read { color: #B3D9FF; }
+.bumi { color: #008080; }
+.read { color: #008080; }
 
 .logo-icon {
-    width: 80px;
-      height: auto;
-      margin: -10px;
-      padding-top: 15px;
+    width: 50px;
+    height: auto;
+    margin-right: 5px;
 }
 
 .search-bar input {
@@ -60,7 +59,7 @@ body {
 
 .nav-item {
     text-decoration: none;
-    color: #4A90E2;
+    color: #008080;
     font-weight: bold;
     font-size: 16px;
     margin-right: 320px;
@@ -75,7 +74,7 @@ body {
 }
 
 .page-title {
-    color: #4A90E2;
+    color: #008080;
     font-size: 16px;
     font-weight: bold;
 }

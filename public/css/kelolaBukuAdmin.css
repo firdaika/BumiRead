@@ -16,7 +16,7 @@ body {
 
 .sidebar {
     width: 205px;
-    background-color: #0d1b3e;
+    background-color: #FFFFFF;
     color: white;
      position: sticky;
     top: 0;
@@ -29,25 +29,23 @@ body {
     display: flex;
     align-items: center;
     padding: 0 20px;
-    border-bottom: 1px solid #000;
 }
 
 .logo-icon {
-    width: 70px;
-      height: auto;
-      margin: -10px;
-      padding-top: 20px;
+    width: 50px;
+    height: auto;
+    margin-right: 5px;
 }
 
 .logo-container h2 {
-    color: #4a90e2;
+    color: #008080;
     font-size: 20px;
      padding-top: 6px;
     font-weight: bold;
 }
 
 .logo-container h2 span {
-    color: #add3ff;
+    color: #008080;
 }
 
 .sidebar nav ul {
@@ -62,15 +60,16 @@ body {
 .sidebar nav ul li a {
     display: block;
     padding: 10px 15px;
-    color: white;
+    color: #003B5C;
     text-decoration: none;
     font-weight: 500;
     font-size: 15px;
+    font-weight: bold;
 }
 
 .sidebar nav ul li.active {
-    background-color: #5d9cec;
-    margin-top: -5px;
+    background-color: #00808091;
+    border-radius: 0 15px 15px 0;
 }
 
 .main-content {
@@ -78,20 +77,19 @@ body {
 }
 
 header {
-    background-color: white;
+    background-color: #003B5C;
     padding: 20px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #000;
-    border-left: 1px solid #000;
     height: 60px;
     position: sticky;
     top: 0;
+    border-radius: 0 0 10px 10px;
 }
 
 header h1 {
-    color: #4a90e2;
+    color: #FFFFFF;
     font-size: 24px;
     font-weight: bold;
 }
@@ -107,7 +105,7 @@ header h1 {
 }
 
 .btn-add {
-    background-color: #2E9F22;
+    background-color: #003B5C;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -117,6 +115,10 @@ header h1 {
     cursor: pointer;
 }
 
+.btn-add:hover {
+    background-color: #003B5C91;
+}
+
 .left-actions {
     display: flex;
     gap: 15px;
@@ -124,7 +126,7 @@ header h1 {
 }
 
 .btn-category {
-    background-color: #5d9cec;
+    background-color: #008080;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -136,7 +138,7 @@ header h1 {
 }
 
 .btn-category:hover {
-    background-color: #4a90e2;
+    background-color: #00808091;
 }
 
 .table-controls {
@@ -261,7 +263,7 @@ td:last-child {
 }
 
 .modal-header h2 {
-    color: #4A90E2;
+    color: #003B5C;
     font-size: 24px;
 }
 
@@ -306,6 +308,7 @@ td:last-child {
     padding: 10px;
     cursor: pointer;
     font-size: 14px;
+    text-decoration: none;
 }
 
 .modal-content-small {
@@ -337,7 +340,7 @@ td:last-child {
     color: #888;
     cursor: pointer;
     margin-top: 15px;
-    text-decoration: underline;
+    text-decoration: none;
     font-size: 14px;
 }
 

@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BumiRead - Perpustakaan Digital</title>
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    {{-- CSS Mikas hanya dimuat untuk akun User, bukan Admin. --}}
+    @if(Auth::check() && Auth::user() instanceof \App\Models\User)
+        <link rel="stylesheet" href="{{ asset('css/mikas.css') }}">
+    @endif
     </head>
 <body>
 
@@ -34,7 +38,11 @@
 
 
             <div class="search-bar">
-                <input type="text" placeholder="Cari buku...">
+                <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Cari Buku..."
+                            value="{{ request('search') }}">
             </div>
 
             <div class="bell">
@@ -243,6 +251,10 @@
 
                             <p>{{ $buku->penulis }}</p>
 
+                            <p>{{ $buku->penerbit }}</p>
+                            <p>{{ $buku->tahun }}</p>
+                            <p><strong>Stok:</strong> {{ $buku->stok_tersedia }}</p>
+
                             <span class="rating">
                                 ⭐ {{ number_format($buku->ulasan_avg_rating ?? 0, 1) }}
                             </span>
@@ -297,6 +309,9 @@
                             <h4>{{ $buku->judul }}</h4>
 
                             <p>{{ $buku->penulis }}</p>
+                            <p>{{ $buku->penerbit }}</p>
+                            <p>{{ $buku->tahun }}</p>
+                            <p><strong>Stok:</strong> {{ $buku->stok_tersedia }}</p>
 
                             <span class="rating">
                                 📚 Dipinjam {{ $buku->peminjaman_count }}x
@@ -336,6 +351,69 @@
             </div>
         </div>
     </footer>
+
+    {{-- Widget Mikas hanya ditampilkan kepada pengguna biasa yang sudah login. --}}
+    @if(Auth::check() && Auth::user() instanceof \App\Models\User)
+    <!-- Mikas AI Assistant: hanya tampil untuk user yang sudah login di dashboard -->
+    <div id="mikas-widget" class="mikas-widget">
+        <div id="mikas-bubble" class="mikas-bubble" role="status" aria-live="polite">
+            <span class="mikas-bubble-dot" aria-hidden="true"></span>
+            <span id="mikas-bubble-text">Halo! Aku Mikas 👋</span>
+            <button type="button" id="mikas-bubble-close" class="mikas-bubble-close" aria-label="Tutup sapaan">×</button>
+        </div>
+
+        <button type="button" id="mikas-trigger" class="mikas-trigger" aria-label="Buka chat bersama Mikas" aria-expanded="false" aria-controls="mikas-panel">
+            <span class="mikas-trigger-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" role="img">
+                    <path d="M7 12.5c6.2-2.5 12.1-1.6 17 2.1v23c-4.9-3.7-10.8-4.6-17-2.1z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
+                    <path d="M41 12.5c-6.2-2.5-12.1-1.6-17 2.1v23c4.9-3.7 10.8-4.6 17-2.1z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
+                    <path d="m34 4 1.8 4.2L40 10l-4.2 1.8L34 16l-1.8-4.2L28 10l4.2-1.8z" fill="currentColor"/>
+                </svg>
+            </span>
+            <span class="mikas-trigger-label">MIKAS</span>
+        </button>
+
+        <section id="mikas-panel" class="mikas-panel" aria-label="Percakapan dengan Mikas" aria-hidden="true">
+            <header class="mikas-panel-header">
+                <div class="mikas-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><path d="M8 14c6-2 11-1 16 3v20c-5-4-10-5-16-3zM40 14c-6-2-11-1-16 3v20c5-4 10-5 16-3z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m34 5 1.5 3.5L39 10l-3.5 1.5L34 15l-1.5-3.5L29 10l3.5-1.5z" fill="currentColor"/></svg>
+                </div>
+                <div class="mikas-heading"><strong>Mikas</strong><span><i></i> BumiRead AI Assistant</span></div>
+                <button type="button" id="mikas-minimize" class="mikas-minimize" aria-label="Tutup jendela chat">×</button>
+            </header>
+            <div class="mikas-chat-body" id="mikas-chat-body" aria-live="polite">
+                <div class="mikas-date-label">MULAI PERCAKAPAN</div>
+                <div class="mikas-message-row">
+                    <div class="mikas-message-avatar" aria-hidden="true">✦</div>
+                    <div class="mikas-message mikas-message-ai">
+                        <strong>Halo, {{ Auth::user()->nama ?? 'Teman BumiRead' }}! 👋</strong>
+                        <p>Senang bertemu denganmu. Aku Mikas, teman membaca yang siap menemanimu. Ada yang ingin kamu tanyakan?</p>
+                    </div>
+                </div>
+                <div class="mikas-suggestions">
+                    <button type="button" class="mikas-suggestion">Rekomendasi buku</button>
+                    <button type="button" class="mikas-suggestion">Tips membaca</button>
+                    <button type="button" class="mikas-suggestion">Tanya tentang literasi</button>
+                </div>
+            </div>
+            {{-- Form untuk mengirim pesan pengguna ke backend Laravel. --}}
+                <form
+                    id="mikas-form"
+                    class="mikas-input-area"
+                    data-chat-url="{{ route('mikas.chat') }}"
+                >
+                    {{-- Token CSRF diperlukan agar Laravel menerima permintaan POST. --}}
+                    @csrf
+                <label class="mikas-sr-only" for="mikas-input">Tulis pesan untuk Mikas</label>
+                <input id="mikas-input" type="text" placeholder="Tulis pesan untuk Mikas..." autocomplete="off" maxlength="1000">
+                <button type="submit" aria-label="Kirim pesan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.8 18-2.7-7.3L3 11.5Zm8.5 2.2L21 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </form>
+        </section>
+    </div>
+    <script src="{{ asset('js/mikas.js') }}" defer></script>
+    @endif
 
     <script>
     const btnMasuk = document.getElementById('btnMasuk');

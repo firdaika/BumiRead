@@ -37,15 +37,13 @@ body {
     font-size: 24px;
 }
 
-.bumi { color: #4A90E2; }
-.read { color: #B3D9FF; }
+.bumi { color: #008080; }
+.read { color: #008080; }
 
 .logo-icon {
-    width: 80px;
-      height: auto;
-      margin-right: 25px;
-      margin: -10px;
-      padding-top: 15px;
+    width: 50px;
+    height: auto;
+    margin-right: 5px;
 }
 
 .container {
@@ -119,11 +117,20 @@ body {
 
 .book-author {
     color: #888;
-    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.book-details .book-author {
+    margin: 0 0 6px;
+    line-height: 1.4;
+}
+
+.rating-section {
+    margin-top: 10px;
 }
 
 .btn-kembali {
-    background: #0C1C45;
+    background: #003B5C;
     color: white;
     border: none;
     padding: 5px 25px;
@@ -175,7 +182,7 @@ body {
 }
 
 .modal-actions .btn-primary {
-    background-color: #4a90e2;
+    background-color: #003B5C;
     color: white;
     padding: 10px 20px;
     border-radius: 8px;
@@ -184,8 +191,8 @@ body {
 }
 
 .modal-actions .btn-outline {
-    border: 1px solid #4a90e2;
-    color: #4a90e2;
+    border: 1px solid #003B5C;
+    color: #003B5C;
     padding: 10px 20px;
     border-radius: 8px;
     text-decoration: none;
@@ -193,9 +200,9 @@ body {
 }
 
 .btn-proses{
-    color: #4a90e2;
+    color: #003B5C;
     background: none;
-    border: 2px solid #4a90e2;
+    border: 2px solid #003B5C;
     padding: 10px 20px;
     border-radius: 8px;
     text-decoration: none;

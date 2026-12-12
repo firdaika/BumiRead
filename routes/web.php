@@ -15,6 +15,7 @@ use App\Http\Controllers\registerLoginController;
 use App\Http\Controllers\UlasanController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\DasboardAdminPetugasController;
+use App\Http\Controllers\MikasController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -37,6 +38,13 @@ Route::post('/login', [registerLoginController::class, 'login'])->name('login.po
 
 // Home umum (tanpa login)
 Route::get('/dasboard', [DasboardController::class, 'index'])->name('dasboard');
+
+// MIKAS CHATBOT
+
+// Route POST digunakan untuk mengirim pesan pengguna ke Mikas.
+// Pemeriksaan akses pengguna dilakukan di dalam MikasController.
+Route::post('/mikas/chat', [MikasController::class, 'chat'])
+    ->name('mikas.chat');
 
 //PROFILE
 Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');
@@ -168,6 +176,8 @@ Route::post('/logoutAdmin', [LoginAdminController::class, 'logout']);
 //DATA PETUGAS
 Route::get('/dataPetugas', [AdminPetugasController::class, 'index'])->name('dataPetugas');
 Route::post('/dataPetugas/store', [AdminPetugasController::class, 'store'])->name('petugas.store');
+Route::post('/dataPetugas/{id}/status', [AdminPetugasController::class, 'updateStatus'])
+    ->name('petugas.status');
 
 Route::delete('/dataPetugas/{id}', [AdminPetugasController::class, 'destroy'])->name('petugas.delete');
 

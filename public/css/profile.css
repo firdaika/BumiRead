@@ -33,7 +33,7 @@ body {
 .card {
     width: 550px;
     height: 450px;
-    background: linear-gradient(180deg, #4F94E8 0%, #214376 100%);
+    background: #003B5C;
     border-radius: 20px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
     display: flex;
@@ -79,7 +79,7 @@ body {
 }
 
 .edit-btn {
-    background-color: #5B99E9;
+    background-color: #008080;
     color: white;
     border: none;
     padding: 12px 45px;
@@ -93,7 +93,7 @@ body {
 
 .edit-btn:hover {
     transform: scale(1.05);
-    background-color: #4a88d8;
+    background-color: #00808091;
 }
 
 .input-nama {
@@ -192,5 +192,5 @@ body {
 }
 
 .save-btn:hover {
-    background-color: #4F94E8;
+    background-color: #003B5C;
 }

@@ -130,7 +130,7 @@
                                         data-judul="{{ $item->peminjaman->buku->judul }}"
                                         data-penulis="{{ $item->peminjaman->buku->penulis }}"
 
-                                        data-cover="{{ asset($item->peminjaman->buku->cover) }}"
+                                        data-cover="{{ asset( 'storage/' . $item->peminjaman->buku->cover) }}"
 
                                         data-tglpinjam="{{ \Carbon\Carbon::parse($item->peminjaman->tanggal_pinjam)->format('d/m/Y') }}"
 

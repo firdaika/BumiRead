@@ -82,8 +82,6 @@
                             {{ $p->tanggal_kembali ?? '-' }}
                         </td>
 
-                       <td>
-
                         <td>
 
                         @if(in_array($p->status, [
@@ -137,12 +135,12 @@
 
                         <!-- CEKLIS -->
                         <a href="{{ route('peminjaman.pinjam', $p->id) }}">
-                            ✔
+                            ✅
                         </a>
 
                         <!-- SILANG -->
                         <a href="{{ route('peminjaman.batal', $p->id) }}">
-                            ✖
+                            ❌
                         </a>
 
                     @else

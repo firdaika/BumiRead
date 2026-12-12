@@ -51,11 +51,13 @@
                             alt="{{ $item->buku->judul }}"
                             class="book-cover">
 
-                        <h3 class="book-title">
+                        <div class="book-details">
+                            <h3 class="book-title">{{ $item->buku->judul }}</h3>
+                            <p>{{ $item->buku->penulis }}</p>
+                            <p>{{ $item->buku->penerbit }}</p>
+                            <p>{{ $item->buku->tahun }}</p>
+                        </div>
 
-                            {{ $item->buku->judul }}
-
-                        </h3>
 
                     </div>
 
@@ -173,6 +175,11 @@
             <div class="info-group">
                 <span class="label">Penulis</span>
                 <span class="value">${data.buku.penulis}</span>
+            </div>
+
+            <div class="info-group">
+                <span class="label">Tahun Terbit</span>
+                <span class="value">${data.buku.tahun}</span>
             </div>
 
             <div class="info-group">

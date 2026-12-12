@@ -35,7 +35,7 @@
             @foreach($notifikasi as $n)
 
             <div class="notification-card">
-                
+
                 <div class="status-indicator
                     @if($n->status == 'pending')
                         pending
@@ -51,7 +51,6 @@
 
                    <h3 class="notif-title">
 
-                        // NOTIF PEMINJAMAN
                         @if($n instanceof \App\Models\Peminjaman)
 
                             @if($n->status == 'pending')
@@ -73,7 +72,7 @@
                                 Buku Sudah Dikembalikan
                             @endif
 
-                        // NOTIF PENGEMBALIAN
+
                         @elseif($n instanceof \App\Models\Pengembalian)
 
                             @if($n->status == 'pending')

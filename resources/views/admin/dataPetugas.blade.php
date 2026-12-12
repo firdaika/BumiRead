@@ -67,14 +67,17 @@
     <td>{{ $p->nama }}</td>
     <td>{{ $p->email }}</td>
 
-   // Password (disamarkan) 
+    <!-- Password (disamarkan) -->
     <td class="password-cell">********</td>
 
     <td>
-        <select class="status-select">
-            <option {{ $p->status == 'aktif' ? 'selected' : '' }}>Aktif</option>
-            <option {{ $p->status == 'nonaktif' ? 'selected' : '' }}>Non-Aktif</option>
-        </select>
+        <form action="{{ route('petugas.status', $p->id) }}" method="POST">
+            @csrf
+            <select class="status-select" name="status" onchange="this.form.submit()">
+                <option value="aktif" {{ $p->status == 'aktif' ? 'selected' : '' }}>Aktif</option>
+                <option value="nonaktif" {{ $p->status == 'nonaktif' ? 'selected' : '' }}>Non-Aktif</option>
+            </select>
+        </form>
     </td>
 
     <td>

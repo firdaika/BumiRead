@@ -39,6 +39,8 @@
                    <main class="book-details">
                         <h1 class="book-title">{{ $peminjaman->buku->judul }}</h1>
                         <p class="book-author">{{ $peminjaman->buku->penulis }}</p>
+                        <p class="book-author">{{ $peminjaman->buku->penerbit }}</p>
+                        <p class="book-author">{{ $peminjaman->buku->tahun }}</p>
 
 
     <form action="{{ route('pengembalian.store', $peminjaman->id) }}"

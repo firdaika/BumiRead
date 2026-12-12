@@ -14,6 +14,7 @@
                 <div class="top-nav">
                     <span class="btn-masuk-alt">MASUK</span>
                     <a class="link-daftar" href="{{ url('register') }}">DAFTAR</a>
+                    <a class="link-daftar" href="{{ url('dasboard') }}">BERANDA</a>
                 </div>
                 <div class="content-text">
                     <h1>HAI!</h1>

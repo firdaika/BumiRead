@@ -241,7 +241,7 @@
 
                                 <h4>
 
-                                    {{ $review->user->name }}
+                                    {{ $review->user->nama }}
 
                                 </h4>
 

@@ -16,7 +16,7 @@ body {
 
 .sidebar {
     width: 200px;
-    background-color: #0d1b3e;
+    background-color: #FFFFFF;
     color: white;
     position: sticky;
     top: 0;
@@ -29,25 +29,23 @@ body {
     display: flex;
     align-items: center;
     padding: 0 20px;
-    border-bottom: 1px solid #000;
 }
 
 .logo-icon {
-    width: 70px;
-      height: auto;
-      margin: -10px;
-      padding-top: 20px;
+    width: 50px;
+    height: auto;
+    margin-right: 5px;
 }
 
 .logo-container h2 {
-    color: #4a90e2;
+    color: #008080;
     font-size: 20px;
      padding-top: 6px;
     font-weight: bold;
 }
 
 .logo-container h2 span {
-    color: #add3ff;
+    color: #008080;
 }
 
 .sidebar nav ul {
@@ -62,15 +60,16 @@ body {
 .sidebar nav ul li a {
     display: block;
     padding: 10px 15px;
-    color: white;
+    color: #003B5C;
     text-decoration: none;
     font-weight: 500;
     font-size: 15px;
+    font-weight: bold;
 }
 
 .sidebar nav ul li.active {
-    background-color: #5d9cec;
-    margin-top: -10px;
+    background-color: #00808091;
+    border-radius: 0 15px 15px 0;
 }
 
 
@@ -79,63 +78,26 @@ body {
 }
 
 header {
-    background-color: white;
+    background-color: #003B5C;
     padding: 20px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #000;
-    border-left: 1px solid #000;
     height: 60px;
     position: sticky;
     top: 0;
+    border-radius: 0 0 10px 10px;
 }
 
 header h1 {
-    color: #4a90e2;
+    color: #FFFFFF;
     font-size: 24px;
     font-weight: bold;
 }
 
-.profile-card {
-    position: absolute;
-    top: 55px;
-    right: 0;
-    width: 300px;
-    background-color: #cce3ff;
-    border-radius: 12px;
-    padding: 15px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-    z-index: 1000;
+.content-body {
+    padding: 30px;
 }
-
-
-.profile-header {
-    background: linear-gradient(180deg, #4a90e2 0%, #2c5da0 100%);
-    border-radius: 10px;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.profile-info-top {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 15px;
-    margin-bottom: 15px;
-    width: 100%;
-}
-
-.card-avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid white;
-}
-
 
 .user-profile {
     position: relative;
@@ -155,7 +117,7 @@ header h1 {
     top: 50px;
     right: 0;
     width: 260px;
-    background-color: #cce3ff;
+    background-color: #003B5C;
     border-radius: 12px;
     padding: 12px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
@@ -164,7 +126,7 @@ header h1 {
 
 
 .profile-header {
-    background: linear-gradient(180deg, #4a90e2 0%, #2c5da0 100%);
+    background: #FFFFFF;
     border-radius: 10px;
     padding: 15px;
     display: flex;
@@ -194,14 +156,14 @@ header h1 {
 }
 
 .user-detail h4 {
-    color: white;
+    color: #003B5C;
     margin: 0;
     font-size: 15px;
     font-weight: bold;
 }
 
 .user-detail p {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(0, 0, 0, 0.8);
     margin: 2px 0 0 0;
     font-size: 11px;
     text-decoration: none;
@@ -251,27 +213,41 @@ header h1 {
 }
 
 .card p {
-    font-size: 14px; 
-    font-weight: 600;
+    font-size: 18px;
+    color: #8c9499;
+    font-weight: bold;
 }
 
 .card h3 {
-    font-size: 32px;
+    font-size: 35px;
     font-weight: 800;
     text-align: center;
     margin: 5px 0;
+    color: #003B5C;
 }
 
 .card span {
-    font-size: 12px;
+    font-size: 14px;
     align-self: flex-start;
+    color: #8c9499;
 }
 
-.card-blue { background-color: #5d9cec; }
-.card-dark { background-color: #1a2a4d; }
-.card-light-blue { background-color: #add3ff; color: #1a2a4d; }
-.card-medium-blue { background-color: #a5c7f3; color: #1a2a4d; }
+.card-blue {background-color: #FFFFFF;}
+.card-dark { background-color: #FFFFFF; }
+.card-light-blue { background-color: #FFFFFF;  }
+.card-medium-blue { background-color: #FFFFFF;  }
 
+.card-title {
+    color: #8c9499;
+}
+
+.card-h3 {
+    color: #003B5C;
+}
+
+.card-span {
+    color: #8c9499;
+}
 
 .lists-container {
     padding: 0 20px 20px;
@@ -289,21 +265,23 @@ header h1 {
     border-radius: 4px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
     overflow: hidden;
+    border-radius: 12px;
 }
 
 .list-card h2 {
+    color: #008080;
     text-align: left;
     padding: 10px 20px;
     font-size: 20px;
     font-weight: bold;
-    border-bottom: 1px solid #eee;
 }
 
 .list-item {
     display: flex;
     align-items: center;
     padding: 10px 15px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 3px solid #bcbcbc;
+    border-radius: 12px;
 }
 
 .rank {

@@ -74,9 +74,9 @@ class BukuController extends Controller
 
         if(Auth::check()) {
 
-           Auth::user()
-            ->wishlist
-            ->pluck('id')
+           $wishlistIds = Auth::user()
+            ->wishlist()
+            ->pluck('buku_id')
             ->toArray();
         }
 

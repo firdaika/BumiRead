@@ -33,7 +33,11 @@
         </div>
 
         <div class="search-bar">
-            <input type="text" placeholder="Cari buku...">
+            <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Cari Buku..."
+                            value="{{ request('search') }}">
         </div>
 
         <div class="nav-links">
@@ -127,6 +131,9 @@
                 <div class="book-info">
                     <h4>{{ $b->judul }}</h4>
                     <p>{{ $b->penulis }}</p>
+                    <p>{{ $b->penerbit }}</p>
+                    <p>{{ $b->tahun }}</p>
+                    <p><strong>Stok:</strong> {{ $b->stok_tersedia }}</p>
                 </div>
             </div>
         @empty

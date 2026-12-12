@@ -57,6 +57,8 @@
                             {{ $peminjaman->buku->penulis }}
 
                         </p>
+                        <p class="book-author">{{ $peminjaman->buku->penerbit }}</p>
+                        <p class="book-author">{{ $peminjaman->buku->tahun }}</p>
 
                         <div class="rating-section">
 

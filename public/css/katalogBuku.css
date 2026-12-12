@@ -36,15 +36,13 @@ body {
     font-size: 24px;
 }
 
-.bumi { color: #4A90E2; }
-.read { color: #B3D9FF; }
+.bumi { color: #008080; }
+.read { color: #008080; }
 
 .logo-icon {
-    width: 80px;
-      height: auto;
-      margin-right: 25px;
-      margin: -10px;
-      padding-top: 15px;
+    width: 50px;
+    height: auto;
+    margin-right: 5px;
 }
 
 .container {
@@ -157,7 +155,7 @@ body {
 }
 
 .btn-pinjam {
-    background: #4a90e2;
+    background: #003B5C;
     color: white;
     border: none;
     padding: 5px 25px;
@@ -259,7 +257,7 @@ body {
 }
 
 .status-select:focus {
-    border-color: #4a90e2;
+    border-color: #003B5C;
     background-color: white;
 }
 .status-select:hover {
@@ -304,7 +302,7 @@ body {
 }
 
 .modal-actions .btn-primary {
-    background-color: #4a90e2;
+    background-color: #003B5C;
     color: white;
     padding: 10px 20px;
     border-radius: 8px;
@@ -313,8 +311,8 @@ body {
 }
 
 .modal-actions .btn-outline {
-    border: 1px solid #4a90e2;
-    color: #4a90e2;
+    border: 1px solid #003B5C;
+    color: #003B5C;
     padding: 10px 20px;
     border-radius: 8px;
     text-decoration: none;

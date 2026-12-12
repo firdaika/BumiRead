@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // Konfigurasi Gemini API untuk menghubungkan Mikas dengan AI.
+    'gemini' => [
+        // Mengambil API key dari file .env agar tidak ditulis langsung di kode.
+        'api_key' => env('GEMINI_API_KEY'),
+
+        // Menentukan model Gemini yang digunakan oleh Mikas.
+        'model' => env('GEMINI_MODEL', 'gemini-3.8-flash'),
+    ],
 ];

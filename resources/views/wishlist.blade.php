@@ -42,9 +42,12 @@
                         alt="{{ $item->buku->judul }}"
                         class="book-cover">
 
-                    <h3 class="book-title">
-                        {{ $item->buku->judul }}
-                    </h3>
+                    <div class="book-details">
+                        <h3 class="book-title">{{ $item->buku->judul }}</h3>
+                        <p>{{ $item->buku->penulis }}</p>
+                        <p>{{ $item->buku->penerbit }}</p>
+                        <p>{{ $item->buku->tahun }}</p>
+                    </div>
 
                 </div>
 
